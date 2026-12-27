@@ -4,8 +4,12 @@
 #include <wx/filepicker.h>
 #include <wx/listctrl.h>
 
+#include <fmt/format.h>
+#include <fmt/xchar.h>
+
 #include "../clientdata.hpp"
 #include "../../core/configuration.hpp"
+#include "../../core/labelfilter.hpp"
 #include "../../core/utils.hpp"
 #include "../translator.hpp"
 
@@ -138,7 +142,7 @@ PreferencesLabelsPage::PreferencesLabelsPage(wxWindow* parent, std::shared_ptr<C
             m_savePathEnabled->SetValue(label->savePathEnabled);
 
             m_applyFilter->Enable(label->applyFilterEnabled);
-            m_applyFilter->SetValue(label->applyFilter);
+            m_applyFilter->SetValue(Utils::toStdWString(label->applyFilter));
             m_applyFilterEnabled->SetValue(label->applyFilterEnabled);
         });
 
@@ -210,7 +214,7 @@ PreferencesLabelsPage::PreferencesLabelsPage(wxWindow* parent, std::shared_ptr<C
             long sel = m_labelsList->GetFirstSelected();
             if (sel < 0) { return; }
             auto label = reinterpret_cast<Configuration::Label*>(m_labelsList->GetItemData(sel));
-            label->applyFilter = m_applyFilter->GetValue();
+            label->applyFilter = Utils::toStdString(m_applyFilter->GetValue().ToStdWstring());
         });
 
     m_applyFilterEnabled->Bind(
@@ -249,6 +253,30 @@ void PreferencesLabelsPage::Save()
 
 bool PreferencesLabelsPage::IsValid()
 {
+    for (int i = 0; i < m_labelsList->GetItemCount(); i++)
+    {
+        auto label = reinterpret_cast<Configuration::Label*>(m_labelsList->GetItemData(i));
+        std::string error;
+
+        if (label->applyFilterEnabled)
+        {
+            Core::matchesLabelFilter(label->applyFilter, "", &error);
+        }
+
+        if (!error.empty())
+        {
+            m_labelsList->Select(i);
+
+            wxMessageBox(
+                fmt::format(i18n("invalid_label_filter"), Utils::toStdWString(label->name), Utils::toStdWString(error)),
+                "RePicoTorrent",
+                wxICON_ERROR | wxOK,
+                this);
+
+            return false;
+        }
+    }
+
     return true;
 }
 

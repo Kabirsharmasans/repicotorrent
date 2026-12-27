@@ -296,6 +296,7 @@
     "label_details": "Detalles de etiqueta",
     "color": "Color",
     "apply_filter": "Aplicar filtro",
+    "invalid_label_filter": "El filtro de la etiqueta «{0}» no es una expresión regular válida.\n\n{1}\n\nPor ejemplo, para nombres que terminan en .mkv use \\.mkv$",
     "restart_picotorrent": "Reiniciar RePicoTorrent",
     "use_label_color_as_background_in_torrent_list": "Usar color de etiqueta como fondo en lista de torrents",
     "tier": "Nivel",

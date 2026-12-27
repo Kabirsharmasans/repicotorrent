@@ -1,15 +1,21 @@
-// Self-checks for the two pieces of pure logic behind the info hash and IP
-// filter fixes. No framework: build PicoTorrent-tests and run it, or `ctest`.
+// Self-checks for the logic that needs neither wx nor a window. No framework: build PicoTorrent-tests and run it, or `ctest`.
 //
 // assert() is deliberately not used - the shipped configuration is Release,
 // where NDEBUG would turn every check into a no-op.
 
 #include <cstdio>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <map>
 #include <string>
 
+#include <libtorrent/create_torrent.hpp>
+
 #include "../picotorrent/bittorrent/infohash.hpp"
 #include "../picotorrent/bittorrent/ipfilterparser.hpp"
+#include "../picotorrent/core/labelfilter.hpp"
+#include "../picotorrent/ui/persistence/columnlayout.hpp"
 #include "../picotorrent/updateinstaller.hpp"
 #include "../plugins/updater/versioncompare.hpp"
 
@@ -172,8 +178,121 @@ static void testFindChecksum()
     CHECK(UpdateInstaller::FindChecksum("abc  x.zip", "x.zip").empty());
 }
 
+// An empty directory of our own for the tests that need files.
+static std::filesystem::path scratch()
+{
+    auto dir = std::filesystem::temp_directory_path() / L"RePicoTorrent-tests \u0424\u0438\u043b\u044c\u043c\u044b";
+    std::filesystem::remove_all(dir);
+    std::filesystem::create_directories(dir);
+    return dir;
+}
+
+static void write(std::filesystem::path const& file, std::string const& text)
+{
+    std::ofstream(file, std::ios::binary) << text;
+}
+
+static std::string read(std::filesystem::path const& file)
+{
+    std::ifstream in(file, std::ios::binary);
+    return std::string(std::istreambuf_iterator<char>(in), {});
+}
+
+// application.manifest makes char strings UTF-8. Without it a torrent could
+// not be created from, or found in, a folder with a Cyrillic name.
+static void testUtf8Paths()
+{
+    namespace fs = std::filesystem;
+
+    fs::path const dir = scratch();
+    fs::path const file = dir / L"\u0421\u0435\u0440\u0438\u044f 1.mkv";
+    write(file, std::string(1000, 'x'));
+
+    CHECK(dir.string() == dir.u8string());
+    CHECK(fs::path(file.u8string()) == file);
+    CHECK(fs::exists(fs::path(file.u8string())));
+    CHECK(lt::list_files(dir.string(), lt::create_flags_t{}).size() == 1);
+
+    fs::remove_all(dir);
+}
+
+static void testLabelFilter()
+{
+    using pt::Core::matchesLabelFilter;
+
+    CHECK(matchesLabelFilter("\\.mkv$", "Movie.MKV"));
+    CHECK(!matchesLabelFilter("\\.mkv$", "Movie.mkv.txt"));
+    CHECK(matchesLabelFilter("\xd0\xa4\xd0\xb8\xd0\xbb\xd1\x8c\xd0\xbc", "\xd0\xa4\xd0\xb8\xd0\xbb\xd1\x8c\xd0\xbc 1080p"));
+
+    // What people type; it used to take the program down.
+    std::string error;
+    CHECK(!matchesLabelFilter("*.mkv", "Movie.mkv", &error));
+    CHECK(!error.empty());
+    CHECK(!matchesLabelFilter("[", "Movie.mkv"));
+}
+
+static void testColumnLayout()
+{
+    using pt::UI::Persistence::mergeColumnOrder;
+    using pt::UI::Persistence::migrateColumnIds;
+    using ids = std::vector<int>;
+
+    // Order kept, a new column at the end, one that is gone dropped.
+    CHECK(mergeColumnOrder({ 2, 0, 1 }, { 0, 1, 2 }) == ids({ 2, 0, 1 }));
+    CHECK(mergeColumnOrder({ 2, 0, 1 }, { 0, 1, 2, 3 }) == ids({ 2, 0, 1, 3 }));
+    CHECK(mergeColumnOrder({ 2, 9, 0, 2 }, { 0, 1, 2 }) == ids({ 2, 0, 1 }));
+
+    // 19 columns are a layout from before 0.28.0, where 13 was the seeds.
+    ids old;
+    for (int i = 0; i < 19; i++) { old.push_back(i); }
+    ids const migrated = migrateColumnIds(old);
+    CHECK(migrated.size() == 19 && migrated[12] == 12 && migrated[13] == 15 && migrated[18] == 20);
+
+    ids now;
+    for (int i = 0; i < 21; i++) { now.push_back(i); }
+    CHECK(migrateColumnIds(now) == now);
+    CHECK(migrateColumnIds({ 0, 1, 2 }).empty());
+}
+
+static void testSwapFiles()
+{
+    using pt::UpdateInstaller;
+
+    auto const dir = scratch();
+    auto const exe = dir / L"a.exe";
+    auto const dll = dir / L"b.dll";
+    auto const added = dir / L"c.sqlite";
+
+    write(exe, "old exe");
+    write(dll, "old dll");
+    write(dir / L"a.exe.new", "new exe");
+    write(dir / L"c.sqlite.new", "new db");
+
+    // b.dll.new is missing: everything goes back, the added file goes away.
+    CHECK(!UpdateInstaller::SwapFiles({ exe, added, dll }).empty());
+    CHECK(read(exe) == "old exe");
+    CHECK(read(dll) == "old dll");
+    CHECK(!std::filesystem::exists(added));
+
+    write(dir / L"a.exe.new", "new exe");
+    write(dir / L"b.dll.new", "new dll");
+    write(dir / L"c.sqlite.new", "new db");
+
+    CHECK(UpdateInstaller::SwapFiles({ exe, added, dll }).empty());
+    CHECK(read(exe) == "new exe");
+    CHECK(read(dll) == "new dll");
+    CHECK(read(added) == "new db");
+    CHECK(read(dir / L"a.exe.old") == "old exe");
+
+    std::filesystem::remove_all(dir);
+}
+
 int main()
 {
+    testUtf8Paths();
+    testLabelFilter();
+    testColumnLayout();
+    testSwapFiles();
     testFindInfoHash();
     testInfoHashKey();
     testParseIPv4Address();

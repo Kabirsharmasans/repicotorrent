@@ -189,6 +189,7 @@
     "label_details": "Detalji naljepnica",
     "color": "Boja",
     "apply_filter": "Primijeni filter",
+    "invalid_label_filter": "Filtar oznake „{0}” nije valjan regularni izraz.\n\n{1}\n\nNa primjer, za nazive koji završavaju na .mkv upišite \\.mkv$",
     "amp_console": "&Konzola",
     "eta_hms_format": "{0}h {1}m {2}s",
     "eta_ms_format": "{0}m {1}s",

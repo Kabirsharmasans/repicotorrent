@@ -291,6 +291,7 @@
     "labels": "Etykiety",
     "label_details": "Szczegóły etykiety",
     "apply_filter": "Zaaplikuj filtr",
+    "invalid_label_filter": "Filtr etykiety „{0}” nie jest poprawnym wyrażeniem regularnym.\n\n{1}\n\nNa przykład dla nazw kończących się na .mkv użyj \\.mkv$",
     "contents": "Zawartość",
     "amp_console": "&Konsola",
     "some_torrents_already_in_session": "Pomijanie torrentów które są już dodane…",

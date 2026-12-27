@@ -283,6 +283,7 @@
     "label_details": "Labeldetails",
     "color": "Farbe",
     "apply_filter": "Filter anwenden",
+    "invalid_label_filter": "Der Filter des Labels „{0}“ ist kein gültiger regulärer Ausdruck.\n\n{1}\n\nFür Namen, die auf .mkv enden, zum Beispiel \\.mkv$",
     "tier": "Stufe",
     "name": "Name",
     "torrent": "Torrent",

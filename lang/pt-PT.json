@@ -1,4 +1,5 @@
 {
+    "invalid_label_filter": "O filtro da etiqueta \"{0}\" não é uma expressão regular válida.\n\n{1}\n\nPor exemplo, para nomes terminados em .mkv use \\.mkv$",
     "upload_gb_per_hour": "Envio GB/hora",
     "upload_gb_per_day": "Envio GB/dia",
     "amp_file": "&Ficheiro",

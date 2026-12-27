@@ -3,6 +3,41 @@
 Versions follow [Semantic Versioning](https://semver.org). A release is a
 `vX.Y.Z` tag; its notes are the matching section below.
 
+## Unreleased
+
+### Fixed
+
+- Crashes: creating a torrent from a folder with a name in Cyrillic (or any
+  other letters outside of Latin) or from an empty folder, typing such
+  letters into the filter console, a proxy user name or password with them,
+  and a label filter which is not a valid regular expression, such as
+  `*.mkv` - that one on every torrent added. **Preferences > Labels** now
+  says what is wrong with such a filter.
+- Double click on a torrent with a name in Cyrillic did nothing. Its comment
+  in the Add torrent dialog and its name in the low disk space notification
+  were garbled.
+- Double click on a torrent or file on a drive that is gone could crash the
+  program, and so could removing a torrent while the list was updating and
+  a plugin file that cannot be loaded.
+- Closing one of several Add torrent dialogs opened for magnet links ended
+  the search for the files of the others.
+- Removing a tracker tier left a wrong tracker list when the tier had more
+  than one tracker.
+- Closing the Create torrent dialog while it worked froze the program until
+  the end of it.
+- An update that failed halfway left files of two versions. Now the old ones
+  are put back.
+- New columns in a release no longer reset the order, widths and hidden
+  columns of the torrent list.
+
+### Changed
+
+- When Windows shuts down, the program asks it to wait until the torrents are
+  saved, and no longer closes when the shutdown is called off.
+- The log is written right away, so it is complete after a crash.
+- The country database is downloaded through the proxy set in the Windows
+  settings, like updates.
+
 ## 0.28.2
 
 ### Fixed

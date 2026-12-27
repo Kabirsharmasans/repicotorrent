@@ -2,7 +2,6 @@
 
 #include <filesystem>
 #include <fstream>
-#include <regex>
 
 #include <boost/log/trivial.hpp>
 #include <fmt/format.h>
@@ -33,6 +32,7 @@
 #include "../core/database.hpp"
 #include "../core/environment.hpp"
 #include "../core/geoip/geoip.hpp"
+#include "../core/labelfilter.hpp"
 #include "../core/utils.hpp"
 #include "../ipc/server.hpp"
 #include "console.hpp"
@@ -231,9 +231,11 @@ MainFrame::MainFrame(std::shared_ptr<pt::Core::Environment> env, std::shared_ptr
         {
             for (auto const& sel : m_selection)
             {
-                auto status = sel.second->Status();
-                fs::path p = fs::path(status.savePath) / status.name;
-                if (fs::exists(p)) { Utils::openAndSelect(p); }
+                auto const& status = sel.second->Status();
+                fs::path p = fs::path(Utils::toStdWString(status.savePath)) / Utils::toStdWString(status.name);
+                // The throwing exists() took the program down on a drive that is gone.
+                std::error_code ec;
+                if (fs::exists(p, ec)) { Utils::openAndSelect(p); }
             }
         }, ptID_MAIN_TORRENT_LIST);
 
@@ -460,9 +462,7 @@ void MainFrame::AddTorrents(std::vector<lt::add_torrent_params>& params, bool us
                 continue;
             }
 
-            std::regex re(label.applyFilter, std::regex_constants::ECMAScript | std::regex_constants::icase);
-            
-            if (std::regex_search(name, re))
+            if (Core::matchesLabelFilter(label.applyFilter, name))
             {
                 // we have a match
                 our->labelId = label.id;
@@ -490,14 +490,19 @@ void MainFrame::AddTorrents(std::vector<lt::add_torrent_params>& params, bool us
 
     for (auto& param : params)
     {
+        // Its own search only: closing one of several dialogs used to end the
+        // searches of the others.
+        std::vector<lt::info_hash_t> search;
+        if (!param.ti) { search.push_back(param.info_hashes); }
+
         auto dlg = new Dialogs::AddTorrentDialog(this, wxID_ANY, param, m_db, m_cfg, m_session);
         dlg->Bind(
             wxEVT_CLOSE_WINDOW,
-            [this, dlg, hashes](wxCloseEvent& evt)
+            [this, dlg, search](wxCloseEvent& evt)
             {
                 evt.Skip();
                 m_addDialogs.erase(dlg);
-                m_session->RemoveMetadataSearch(hashes);
+                m_session->RemoveMetadataSearch(search);
             });
         dlg->Show();
 
@@ -606,7 +611,7 @@ void MainFrame::CheckDiskSpace(std::vector<pt::BitTorrent::TorrentHandle*> const
 
         m_taskBarIcon->ShowBalloon(
             i18n("pause_on_low_disk_space_alert"),
-            status.name);
+            Utils::toStdWString(status.name));
     }
 }
 
@@ -777,11 +782,6 @@ void MainFrame::OnFileCreateTorrent(wxCommandEvent&)
 {
     auto dlg = new Dialogs::CreateTorrentDialog(this, wxID_ANY, m_session);
     dlg->Show();
-    dlg->Bind(wxEVT_CLOSE_WINDOW,
-        [dlg](wxCloseEvent&)
-        {
-            dlg->Destroy();
-        });
 }
 
 void MainFrame::OnFileImportPicoTorrent(wxCommandEvent&)
@@ -948,7 +948,8 @@ void MainFrame::OnFileImportQBittorrent(wxCommandEvent&)
 
         fs::path torrentPath = fs::path(resumePath).replace_extension(".torrent");
 
-        if (!ec && !params.ti && fs::exists(torrentPath))
+        std::error_code existsError;
+        if (!ec && !params.ti && fs::exists(torrentPath, existsError))
         {
             // The resume file has no info dictionary - take it, and the root
             // fields (comment, trackers) from the torrent file.

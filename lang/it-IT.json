@@ -286,6 +286,7 @@
     "label_details": "Dettagli etichetta",
     "color": "Colore",
     "apply_filter": "Applica filtro",
+    "invalid_label_filter": "Il filtro dell’etichetta \"{0}\" non è un’espressione regolare valida.\n\n{1}\n\nAd esempio, per i nomi che terminano in .mkv usare \\.mkv$",
     "url": "URL",
     "eta_ms_format": "{0}m {1}s",
     "eta_s_format": "{0}s",

@@ -200,6 +200,7 @@
     "label_details": "מידע תווית",
     "color": "צבע",
     "apply_filter": "החל מסנן",
+    "invalid_label_filter": "המסנן של התווית \"{0}\" אינו ביטוי רגולרי תקין.\n\n{1}\n\nלדוגמה, לשמות שמסתיימים ב-.mkv השתמשו ב-\\.mkv$",
     "trackers_input_per_line": "נתבים (אחד בכל שורה)",
     "url_seeds_input_per_line": "קישור מעלים (אחד בכל שורה)",
     "status_hashing_piece": "חלק האש {0} מתוך {1}",

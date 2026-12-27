@@ -294,6 +294,7 @@
     "label_details": "Etiketės detalės",
     "color": "Spalva",
     "apply_filter": "Naudoti filtrą",
+    "invalid_label_filter": "Žymos „{0}“ filtras nėra tinkamas reguliarusis reiškinys.\n\n{1}\n\nPavyzdžiui, pavadinimams, kurie baigiasi .mkv, naudokite \\.mkv$",
     "per_second_format": "{0}/s",
     "leeches": "Siuntėjai",
     "num_torrents": "{0} torentas(ai)",

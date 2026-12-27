@@ -180,6 +180,7 @@ add_executable(
     src/picotorrent/persistencemanager
     src/picotorrent/updateinstaller
     src/picotorrent/resources.rc
+    src/picotorrent/application.manifest
 
     # API
     src/picotorrent/api/libpico
@@ -334,7 +335,8 @@ set_property(TARGET PicoTorrent PROPERTY OUTPUT_NAME RePicoTorrent)
 # Self-checks for the pure logic in src/picotorrent/bittorrent (no wx, no UI).
 enable_testing()
 
-add_executable(PicoTorrent-tests src/tests/main)
+# With the manifest of the program: it decides how char paths are read.
+add_executable(PicoTorrent-tests src/tests/main src/picotorrent/application.manifest)
 
 target_link_libraries(
     PicoTorrent-tests

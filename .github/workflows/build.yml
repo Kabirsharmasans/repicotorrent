@@ -35,7 +35,7 @@ jobs:
       VCPKG_BINARY_SOURCES: clear;files,${{ github.workspace }}\vcpkg-cache,readwrite
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         # A submodule clone once hung for 90 minutes.
         timeout-minutes: 20
         with:
@@ -47,7 +47,7 @@ jobs:
         shell: bash
         run: echo "commit=$(git rev-parse HEAD:vendor/vcpkg)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         id: cache
         with:
           path: vcpkg-cache
@@ -64,7 +64,7 @@ jobs:
 
       # Saved right after vcpkg ran, so a failing build does not throw
       # away the compiled dependencies.
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         if: always() && steps.cache.outputs.cache-hit != 'true'
         with:
           path: vcpkg-cache
@@ -96,7 +96,7 @@ jobs:
           Compress-Archive -Path $dir -DestinationPath "dist\$name.zip"
           Compress-Archive -Path build\Release\RePicoTorrent.pdb, build\Release\Plugin_Updater.pdb -DestinationPath "dist\$name.symbols.zip"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: RePicoTorrent-${{ matrix.arch }}
           path: dist/*.zip
@@ -111,9 +111,9 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true

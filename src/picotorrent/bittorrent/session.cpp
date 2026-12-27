@@ -1045,8 +1045,9 @@ void Session::OnAlert()
                 stmt->Execute();
             }
 
-            // TODO: check if corrrect
-            delete handle;
+            // Events already on their way to the parent (updated, added)
+            // carry this pointer; it goes once they are handled.
+            m_parent->CallAfter([handle] { delete handle; });
 
             break;
         }
@@ -1534,6 +1535,8 @@ void Session::SaveTorrents()
             stmt->Execute();
         }
     }
+
+    BOOST_LOG_TRIVIAL(info) << "Torrent data saved";
 }
 
 void Session::RemoveMetadataHandle(lt::info_hash_t hash)

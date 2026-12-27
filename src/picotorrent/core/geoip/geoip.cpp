@@ -227,9 +227,10 @@ int GeoIP::Download(wchar_t const* url, std::string& body)
     std::wstring host(uc.lpszHostName, uc.dwHostNameLength);
     std::wstring path(uc.lpszUrlPath, uc.dwUrlPathLength);
 
+    // 4: the proxy set in the Windows settings, see HttpClient.
     HINTERNET session = WinHttpOpen(
         L"RePicoTorrent",
-        WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+        4,
         WINHTTP_NO_PROXY_NAME,
         WINHTTP_NO_PROXY_BYPASS,
         0);

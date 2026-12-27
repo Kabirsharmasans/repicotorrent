@@ -231,6 +231,7 @@
     "size_remaining": "Veličina (preostalo)",
     "pause_on_low_disk_space": "Pauziraj kada nema dovoljno prostora na disku",
     "apply_filter": "Primeni filter",
+    "invalid_label_filter": "Filter oznake „{0}“ nije ispravan regularni izraz.\n\n{1}\n\nNa primer, za nazive koji se završavaju na .mkv upišite \\.mkv$",
     "eta_hms_format": "{0}h {1}m {2}s",
     "eta_ms_format": "{0}m {1}s",
     "eta_s_format": "{0}s",

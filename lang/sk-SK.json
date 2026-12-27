@@ -193,6 +193,7 @@
     "label_details": "Podrobnosti štítku",
     "color": "Farba",
     "apply_filter": "Použiť filter",
+    "invalid_label_filter": "Filter štítka „{0}“ nie je platný regulárny výraz.\n\n{1}\n\nNapríklad pre názvy končiace na .mkv použite \\.mkv$",
     "amp_console": "&Konzola",
     "eta_hms_format": "{0}h {1}m {2}s",
     "eta_ms_format": "{0}m {1}s",

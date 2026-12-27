@@ -223,6 +223,7 @@
     "label_details": "Label details",
     "color": "Color",
     "apply_filter": "Apply filter",
+    "invalid_label_filter": "The filter of the label \"{0}\" is not a valid regular expression.\n\n{1}\n\nFor names ending in .mkv, for example, use \\.mkv$",
     "amp_console": "&Console",
     "eta_hms_format": "{0}h {1}m {2}s",
     "eta_ms_format": "{0}m {1}s",

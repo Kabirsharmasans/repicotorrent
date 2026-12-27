@@ -266,6 +266,7 @@
     "label_details": "Detalhes da etiqueta",
     "color": "Cor",
     "apply_filter": "Aplicar filtro",
+    "invalid_label_filter": "O filtro do rótulo \"{0}\" não é uma expressão regular válida.\n\n{1}\n\nPor exemplo, para nomes terminados em .mkv use \\.mkv$",
     "edit": "Editar",
     "remove_tier": "Remover camada",
     "tier_n": "Camada #{0}",

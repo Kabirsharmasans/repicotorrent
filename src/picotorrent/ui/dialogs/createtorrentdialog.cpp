@@ -176,6 +176,9 @@ CreateTorrentDialog::CreateTorrentDialog(wxWindow* parent, wxWindowID id, std::s
     this->Bind(wxEVT_BUTTON, &CreateTorrentDialog::OnBrowsePath, this, ptID_BTN_BROWSE_DIR);
     this->Bind(wxEVT_BUTTON, &CreateTorrentDialog::OnBrowsePath, this, ptID_BTN_BROWSE_FILE);
     this->Bind(wxEVT_BUTTON, &CreateTorrentDialog::OnCreateTorrent, this, ptID_BTN_CREATE_TORRENT);
+    // The default for a dialog that is not modal only hides it, for good.
+    this->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { Close(); }, wxID_CANCEL);
+    this->Bind(wxEVT_CLOSE_WINDOW, &CreateTorrentDialog::OnClose, this);
 
     this->Bind(ptEVT_CREATE_TORRENT_THREAD_START,
         [this](wxThreadEvent&)
@@ -187,11 +190,14 @@ CreateTorrentDialog::CreateTorrentDialog(wxWindow* parent, wxWindowID id, std::s
     this->Bind(ptEVT_CREATE_TORRENT_THREAD_ERROR,
         [this](wxThreadEvent& evt)
         {
+            m_running = false;
+            if (m_closing) { Destroy(); return; }
+
             this->SetCursor(wxCURSOR_DEFAULT);
             this->SetEnabledState(true);
 
             std::string err = evt.GetPayload<std::string>();
-            wxMessageBox(err, "RePicoTorrent", wxICON_ERROR, this);
+            wxMessageBox(Utils::toStdWString(err), "RePicoTorrent", wxICON_ERROR, this);
 
             m_status->SetLabel(fmt::format(i18n("status_s"), Utils::toStdWString(err)));
         });
@@ -199,6 +205,9 @@ CreateTorrentDialog::CreateTorrentDialog(wxWindow* parent, wxWindowID id, std::s
     this->Bind(ptEVT_CREATE_TORRENT_THREAD_STOP,
         [this](wxThreadEvent& evt)
         {
+            m_running = false;
+            if (m_closing) { Destroy(); return; }
+
             this->SetCursor(wxCURSOR_DEFAULT);
             this->SetEnabledState(true);
 
@@ -220,8 +229,15 @@ CreateTorrentDialog::CreateTorrentDialog(wxWindow* parent, wxWindowID id, std::s
 
             auto sp = evt.GetPayload<StopPayload>();
             {
-                std::ofstream out(save.GetPath().ToStdString(), std::ios_base::binary);
+                std::ofstream out(fs::path(save.GetPath().ToStdWstring()), std::ios_base::binary);
                 lt::bencode(std::ostream_iterator<char>(out), sp.e);
+
+                if (!out.flush())
+                {
+                    std::string const err = std::generic_category().message(errno);
+                    wxMessageBox(save.GetPath() + "\n" + Utils::toStdWString(err), "RePicoTorrent", wxICON_ERROR, this);
+                    return;
+                }
             }
 
             if (m_addToSession->IsChecked())
@@ -231,7 +247,7 @@ CreateTorrentDialog::CreateTorrentDialog(wxWindow* parent, wxWindowID id, std::s
                 // comment included, so take all of it, not just .ti.
                 lt::error_code ec;
                 lt::add_torrent_params p = lt::load_torrent_file(
-                    save.GetPath().ToStdString(), ec, lt::load_torrent_limits());
+                    Utils::toStdString(save.GetPath().ToStdWstring()), ec, lt::load_torrent_limits());
 
                 if (!ec)
                 {
@@ -240,7 +256,7 @@ CreateTorrentDialog::CreateTorrentDialog(wxWindow* parent, wxWindowID id, std::s
                 }
             }
 
-            EndDialog(wxOK);
+            Close();
         });
 
     this->Bind(ptEVT_CREATE_TORRENT_THREAD_PROGRESS,
@@ -268,7 +284,23 @@ CreateTorrentDialog::CreateTorrentDialog(wxWindow* parent, wxWindowID id, std::s
 
 CreateTorrentDialog::~CreateTorrentDialog()
 {
+    // ponytail: libtorrent cannot stop hashing halfway, so quitting the
+    // program while it runs waits for the end of it.
     if (m_worker.joinable()) { m_worker.join(); }
+}
+
+void CreateTorrentDialog::OnClose(wxCloseEvent&)
+{
+    // Waiting for the worker here froze the whole program until it was done.
+    // Out of sight instead, and gone when it reports back.
+    if (m_running)
+    {
+        m_closing = true;
+        Hide();
+        return;
+    }
+
+    Destroy();
 }
 
 void CreateTorrentDialog::GenerateTorrent(std::unique_ptr<CreateTorrentParams> p)
@@ -330,24 +362,9 @@ void CreateTorrentDialog::GenerateTorrent(std::unique_ptr<CreateTorrentParams> p
         return;
     }
 
-    lt::entry e;
-
-    try
-    {
-        e = ct.generate();
-    }
-    catch (const std::exception& ex)
-    {
-        BOOST_LOG_TRIVIAL(error) << "Error when generating torrent: " << ec;
-        auto err = new wxThreadEvent(ptEVT_CREATE_TORRENT_THREAD_ERROR);
-        err->SetPayload<std::string>(ex.what());
-        wxQueueEvent(this, err);
-        return;
-    }
-
     StopPayload sp;
     sp.bp = branch;
-    sp.e = e;
+    sp.e = ct.generate();
 
     auto sevt = new wxThreadEvent(ptEVT_CREATE_TORRENT_THREAD_STOP);
     sevt->SetPayload(sp);
@@ -379,8 +396,9 @@ void CreateTorrentDialog::OnBrowsePath(wxCommandEvent& evt)
 void CreateTorrentDialog::OnCreateTorrent(wxCommandEvent&)
 {
     fs::path p = m_path->GetValue().ToStdWstring();
+    std::error_code existsError;
 
-    if (!fs::exists(p))
+    if (!fs::exists(p, existsError))
     {
         wxMessageBox(i18n("no_such_file_or_directory"), "RePicoTorrent", wxICON_WARNING, this);
         m_path->SetFocus();
@@ -388,21 +406,21 @@ void CreateTorrentDialog::OnCreateTorrent(wxCommandEvent&)
     }
 
     auto params = std::make_unique<CreateTorrentParams>();
-    params->comment = m_comment->GetValue();
-    params->creator = m_creator->GetValue();
-    params->path = m_path->GetValue().ToStdString();
+    params->comment = m_comment->GetValue().utf8_string();
+    params->creator = m_creator->GetValue().utf8_string();
+    params->path = m_path->GetValue().utf8_string();
     params->priv = m_private->IsChecked();
     params->add = m_addToSession->IsChecked();
     params->mode = static_cast<Mode>(m_mode->GetSelection());
 
     {
         wxStringTokenizer tokenizer(m_trackers->GetValue());
-        while (tokenizer.HasMoreTokens()) { params->trackers.push_back(tokenizer.GetNextToken().ToStdString()); }
+        while (tokenizer.HasMoreTokens()) { params->trackers.push_back(tokenizer.GetNextToken().utf8_string()); }
     }
 
     {
         wxStringTokenizer tokenizer(m_urlSeeds->GetValue());
-        while (tokenizer.HasMoreTokens()) { params->url_seeds.push_back(tokenizer.GetNextToken().ToStdString()); }
+        while (tokenizer.HasMoreTokens()) { params->url_seeds.push_back(tokenizer.GetNextToken().utf8_string()); }
     }
 
     // wait for previous run to join before starting new. this shouldn't
@@ -410,7 +428,23 @@ void CreateTorrentDialog::OnCreateTorrent(wxCommandEvent&)
     // enable it last thing before it ends
 
     if (m_worker.joinable()) { m_worker.join(); }
-    m_worker = std::thread(&CreateTorrentDialog::GenerateTorrent, this, std::move(params));
+    m_running = true;
+    m_worker = std::thread([this, p = std::move(params)]() mutable
+        {
+            // libtorrent throws on a folder without files or one it cannot
+            // read, and nothing else would catch it on this thread.
+            try
+            {
+                GenerateTorrent(std::move(p));
+            }
+            catch (std::exception const& ex)
+            {
+                BOOST_LOG_TRIVIAL(error) << "Failed to create torrent: " << ex.what();
+                auto err = new wxThreadEvent(ptEVT_CREATE_TORRENT_THREAD_ERROR);
+                err->SetPayload<std::string>(ex.what());
+                wxQueueEvent(this, err);
+            }
+        });
     this->SetCursor(wxCURSOR_WAIT);
 }
 

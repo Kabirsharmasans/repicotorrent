@@ -96,6 +96,7 @@
     "label_details": "Detaily štítku",
     "color": "Barva",
     "apply_filter": "Použít filtr",
+    "invalid_label_filter": "Filtr štítku „{0}“ není platný regulární výraz.\n\n{1}\n\nNapříklad pro názvy končící na .mkv použijte \\.mkv$",
     "availability": "Dostupnost",
     "version": "Verze",
     "commitish": "Závazky",

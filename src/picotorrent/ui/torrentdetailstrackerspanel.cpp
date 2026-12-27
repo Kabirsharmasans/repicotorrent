@@ -233,7 +233,8 @@ void TorrentDetailsTrackersPanel::ShowTrackerContextMenu(wxDataViewEvent& evt)
                         [item](auto const& ae)
                         {
                             return ae.tier == item->tier;
-                        }));
+                        }),
+                    originalTrackers.end());
 
                 m_torrent->ReplaceTrackers(originalTrackers);
 
@@ -248,7 +249,8 @@ void TorrentDetailsTrackersPanel::ShowTrackerContextMenu(wxDataViewEvent& evt)
                         [item](auto const& ae)
                         {
                             return ae.tier == item->tier && ae.url == item->key;
-                        }));
+                        }),
+                    originalTrackers.end());
 
                 m_torrent->ReplaceTrackers(originalTrackers);
 
@@ -259,5 +261,6 @@ void TorrentDetailsTrackersPanel::ShowTrackerContextMenu(wxDataViewEvent& evt)
 
     PopupMenu(&menu);
 
-    m_trackersModel->Update(m_torrent);
+    // The torrent may have been removed while the menu was open.
+    if (m_torrent != nullptr) { m_trackersModel->Update(m_torrent); }
 }

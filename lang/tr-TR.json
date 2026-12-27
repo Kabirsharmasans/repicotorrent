@@ -218,6 +218,7 @@
     "how_to_create_torrents": "Nasıl torrent oluşturulur",
     "use_label_color_as_background_in_torrent_list": "Etiket renklerini torrent listesinde arkaplan olarak kullan",
     "apply_filter": "Filtreyi uygula",
+    "invalid_label_filter": "\"{0}\" etiketinin filtresi geçerli bir düzenli ifade değil.\n\n{1}\n\nÖrneğin .mkv ile biten adlar için \\.mkv$ kullanın",
     "leeches": "Leechler",
     "enable_pex": "PeX'i aç",
     "queue_position": "#",

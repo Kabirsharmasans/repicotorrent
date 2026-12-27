@@ -1,9 +1,13 @@
 #include "persistenttorrentlistview.hpp"
 
+#include <map>
+#include <vector>
+
 #include <nlohmann/json.hpp>
 
 #include "../models/torrentlistmodel.hpp"
 #include "../torrentlistview.hpp"
+#include "columnlayout.hpp"
 
 using json = nlohmann::json;
 using pt::UI::TorrentListView;
@@ -34,63 +38,62 @@ bool PersistentTorrentListView::Restore()
         return false;
     }
 
-    json hidden;
-    json models;
-    json widths;
+    std::vector<bool> hidden;
+    std::vector<int> models;
+    std::vector<int> widths;
 
     try
     {
-        hidden = json::parse(hiddenJson.ToStdString());
-        models = json::parse(modelsJson.ToStdString());
-        widths = json::parse(widthsJson.ToStdString());
+        hidden = json::parse(hiddenJson.ToStdString()).get<std::vector<bool>>();
+        models = json::parse(modelsJson.ToStdString()).get<std::vector<int>>();
+        widths = json::parse(widthsJson.ToStdString()).get<std::vector<int>>();
     }
-    catch (std::exception)
+    catch (std::exception const&)
     {
         return false;
     }
 
-    if (hidden.size() != m_tlv->GetColumnCount()
-        || models.size() != m_tlv->GetColumnCount()
-        || widths.size() != m_tlv->GetColumnCount())
+    models = migrateColumnIds(models);
+
+    if (models.empty() || hidden.size() != models.size() || widths.size() != models.size())
     {
         return false;
     }
 
-    std::vector<wxDataViewColumn*> cols;
-    cols.resize(m_tlv->GetColumnCount());
+    std::map<int, wxDataViewColumn*> columns;
+    std::vector<int> current;
 
-    for (uint32_t i = m_tlv->GetColumnCount(); i > 0 ; i--)
+    for (uint32_t i = 0; i < m_tlv->GetColumnCount(); i++)
     {
-        auto col = m_tlv->GetColumnAt(i - 1);
-
-        // Calculate its order based on the index in the models array
-
-        int64_t modelIndex = static_cast<int64_t>(col->GetModelColumn());
-
-        auto iter = std::find(models.begin(), models.end(), modelIndex);
-        if (iter == models.end()) { return false; }
-        auto dist = std::distance(models.begin(), iter);
-
-        cols[dist] = col;
-
-        m_tlv->DeleteColumn(col);
+        auto col = m_tlv->GetColumnAt(i);
+        current.push_back(static_cast<int>(col->GetModelColumn()));
+        columns.insert({ current.back(), col });
     }
 
-    for (uint32_t i = 0; i < cols.size(); i++)
+    for (auto const& [id, col] : columns) { m_tlv->DeleteColumn(col); }
+
+    for (int id : mergeColumnOrder(models, current))
     {
-        auto col = cols.at(i);
+        auto col = columns.at(id);
 
         m_tlv->AppendColumn(col);
 
-        col->SetHidden(hidden[i]);
-        col->SetWidth(widths[i]);
+        // A column added since the layout was saved keeps its defaults.
+        auto saved = std::find(models.begin(), models.end(), id);
+        if (saved == models.end()) { continue; }
+
+        auto index = std::distance(models.begin(), saved);
+        col->SetHidden(hidden[index]);
+        col->SetWidth(widths[index]);
     }
 
     int sortIndex = -1;
     bool sortAscending = false;
 
     if (RestoreValue("SortIndex", &sortIndex)
-        && RestoreValue("SortAscending", &sortAscending))
+        && RestoreValue("SortAscending", &sortAscending)
+        && sortIndex >= 0
+        && sortIndex < static_cast<int>(m_tlv->GetColumnCount()))
     {
         m_tlv->GetColumn(sortIndex)->SetSortOrder(sortAscending);
     }

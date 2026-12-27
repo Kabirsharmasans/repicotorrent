@@ -116,6 +116,9 @@ void PreferencesDialog::OnOk(wxCommandEvent& evt)
 
     if (!m_labels->IsValid())
     {
+        // Show the page with the label in question.
+        m_list->Select(2);
+        m_book->ChangeSelection(2);
         return;
     }
 

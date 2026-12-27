@@ -29,6 +29,8 @@ namespace pt::UI::Models
     class TorrentListModel : public wxDataViewIndexListModel
     {
     public:
+        // The ids are saved with the column layout: add new ones right before
+        // _Max only.
         enum Columns
         {
             Name,

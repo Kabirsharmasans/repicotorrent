@@ -296,6 +296,7 @@
     "label_details": "Detail label",
     "color": "Warna",
     "apply_filter": "Terapkan filter",
+    "invalid_label_filter": "Filter label \"{0}\" bukan ekspresi reguler yang valid.\n\n{1}\n\nMisalnya, untuk nama yang berakhiran .mkv gunakan \\.mkv$",
     "eta_hms_format": "{0}j {1}m {2}d",
     "eta_ms_format": "{0}m {1}d",
     "eta_s_format": "{0}d",

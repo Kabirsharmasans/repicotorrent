@@ -139,6 +139,7 @@
     "ip_filter_disabled": "IP filter: ❌",
     "color": "Värv",
     "apply_filter": "Rakenda filter",
+    "invalid_label_filter": "Sildi „{0}“ filter ei ole korrektne regulaaravaldis.\n\n{1}\n\nNäiteks .mkv-ga lõppevate nimede jaoks kasutage \\.mkv$",
     "amp_console": "&Konsool",
     "eta_hms_format": "{0}t {1}m {2}s",
     "eta_ms_format": "{0}m {1}s",

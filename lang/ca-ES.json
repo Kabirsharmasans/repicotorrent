@@ -1,4 +1,5 @@
 {
+    "invalid_label_filter": "El filtre de l’etiqueta «{0}» no és una expressió regular vàlida.\n\n{1}\n\nPer exemple, per a noms acabats en .mkv feu servir \\.mkv$",
     "name": "Nom",
     "size": "Mida",
     "status": "Estat",

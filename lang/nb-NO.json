@@ -296,6 +296,7 @@
     "label_details": "Etikettdetaljer",
     "color": "Farge",
     "apply_filter": "Bruk filter",
+    "invalid_label_filter": "Filteret til etiketten «{0}» er ikke et gyldig regulært uttrykk.\n\n{1}\n\nFor navn som slutter på .mkv, bruk for eksempel \\.mkv$",
     "restart_picotorrent": "Start RePicoTorrent på ny",
     "use_label_color_as_background_in_torrent_list": "Bruk etikettfarge som bakgrunn i torrent-liste",
     "contents": "Innhold",

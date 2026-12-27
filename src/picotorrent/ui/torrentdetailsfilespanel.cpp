@@ -51,7 +51,10 @@ TorrentDetailsFilesPanel::TorrentDetailsFilesPanel(wxWindow* parent, wxWindowID 
             std::filesystem::path path = Utils::toStdWString(m_torrent->Status().savePath);
             path /= Utils::toStdWString(m_filesModel->GetRelativePath(evt.GetItem()));
 
-            if (std::filesystem::exists(path))
+            // The throwing exists() took the program down on a drive that is gone.
+            std::error_code ec;
+
+            if (std::filesystem::exists(path, ec))
             {
                 wxLaunchDefaultApplication(path.wstring());
             }
@@ -114,7 +117,10 @@ void TorrentDetailsFilesPanel::ShowFileContextMenu(wxCommandEvent&)
 
     auto priorities = m_torrent->GetFilePriorities();
     auto fileIndices = m_filesModel->GetFileIndices(items);
-    auto firstPrio = priorities.size() > 0
+
+    if (fileIndices.empty()) { return; }
+
+    auto firstPrio = priorities.size() > static_cast<size_t>(static_cast<int>(fileIndices[0]))
         ? priorities[static_cast<int>(fileIndices[0])]
         : lt::default_priority;
 

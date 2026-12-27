@@ -423,7 +423,7 @@ wxString AddTorrentDialog::GetTorrentDisplayComment(libtorrent::add_torrent_para
     // torrent_info.
     return params.comment.empty()
         ? wxString("-")
-        : wxString(params.comment);
+        : wxString(Utils::toStdWString(params.comment));
 }
 
 void AddTorrentDialog::Load()
@@ -608,7 +608,11 @@ void AddTorrentDialog::ShowFileContextMenu(wxDataViewEvent&)
     }
 
     auto fileIndices = m_filesModel->GetFileIndices(items);
-    auto firstPrio = m_params.file_priorities.size() > 0
+
+    if (fileIndices.empty()) { return; }
+
+    // Only as long as the last file with a priority of its own.
+    auto firstPrio = m_params.file_priorities.size() > static_cast<size_t>(static_cast<int>(fileIndices[0]))
         ? m_params.file_priorities[static_cast<int>(fileIndices[0])]
         : lt::default_priority;
 

@@ -5,6 +5,8 @@
 #include <cstring>
 #include <vector>
 
+#include <boost/log/trivial.hpp>
+
 #include "../bittorrent/torrenthandle.hpp"
 #include "../bittorrent/torrentstatus.hpp"
 #include "../buildinfo.hpp"
@@ -80,10 +82,18 @@ IPlugin::~IPlugin()
 
 IPlugin* IPlugin::Load(fs::path const& p, pt::Core::Environment* env, pt::Core::Configuration* cfg)
 {
-    return new Plugin(
-        LoadLibrary(p.wstring().c_str()),
-        env,
-        cfg);
+    HMODULE module = LoadLibrary(p.wstring().c_str());
+
+    // For another architecture, damaged, or held back by an antivirus.
+    if (module == nullptr || GetProcAddress(module, LIBPICO_TOSTRING(LIBPICO_INIT)) == nullptr)
+    {
+        DWORD const error = GetLastError();
+        BOOST_LOG_TRIVIAL(error) << "Failed to load plugin " << p << ": error " << error;
+        if (module != nullptr) { FreeLibrary(module); }
+        return nullptr;
+    }
+
+    return new Plugin(module, env, cfg);
 }
 
 libpico_result_t libpico_config_get(libpico_plugin_t* plugin, libpico_config_t** config)

@@ -387,20 +387,23 @@ PqlTorrentFilter::~PqlTorrentFilter()
 
 std::unique_ptr<pt::UI::Filters::TorrentFilter> PqlTorrentFilter::Create(std::string const& input, std::string* error)
 {
-    antlr4::ANTLRInputStream inputStream(input);
-
-    pt::PQL::QueryLexer lexer(&inputStream);
-    lexer.removeErrorListeners();
-    lexer.addErrorListener(new ExceptionErrorListener());
-
-    antlr4::CommonTokenStream tokens(&lexer);
-
-    pt::PQL::QueryParser parser(&tokens);
-    parser.removeErrorListeners();
-    parser.addErrorListener(new ExceptionErrorListener());
+    static ExceptionErrorListener listener;
 
     try
     {
+        // Throws as well, on input that is not UTF-8.
+        antlr4::ANTLRInputStream inputStream(input);
+
+        pt::PQL::QueryLexer lexer(&inputStream);
+        lexer.removeErrorListeners();
+        lexer.addErrorListener(&listener);
+
+        antlr4::CommonTokenStream tokens(&lexer);
+
+        pt::PQL::QueryParser parser(&tokens);
+        parser.removeErrorListeners();
+        parser.addErrorListener(&listener);
+
         FilterVisitor visitor;
         FilterFunc func = visitor.visitFilter(parser.filter());
 
@@ -418,7 +421,7 @@ std::unique_ptr<pt::UI::Filters::TorrentFilter> PqlTorrentFilter::Create(std::st
     }
     catch (std::exception const& ex)
     {
-        // std::stoll / std::stof on a number too large for them.
+        // Also std::stoll / std::stof on a number too large for them.
         BOOST_LOG_TRIVIAL(error) << "Failed to parse query: " << ex.what();
         *error = ex.what();
     }

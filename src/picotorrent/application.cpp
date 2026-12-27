@@ -280,6 +280,19 @@ bool Application::OnInit()
         break;
     }
 
+    // Windows is shutting down. wx would close the main window right here,
+    // although another program may still call it off. Ask for time instead:
+    // a program without a window on screen - this one in the notification
+    // area - is killed after five seconds, and stopping can take longer. The
+    // torrents are saved when wx handles WM_ENDSESSION.
+    this->Bind(wxEVT_QUERY_END_SESSION, [this](wxCloseEvent&)
+        {
+            if (auto window = GetTopWindow())
+            {
+                ShutdownBlockReasonCreate(window->GetHWND(), i18n("status_saving_torrent").c_str());
+            }
+        });
+
     mainFrame->HandleParams(m_options);
 
     return true;

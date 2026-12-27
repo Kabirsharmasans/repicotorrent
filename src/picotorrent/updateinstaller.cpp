@@ -43,8 +43,7 @@ static void Fail(wxFrame* frame, wxProgressDialog* progress, std::string const& 
 }
 
 // Writes every file of the zip's top folder as <app dir>/<file>.new, then
-// swaps them in: the current file becomes <file>.old (a running exe or a
-// loaded DLL can be renamed, not overwritten). Returns an error or "".
+// swaps them in. Returns an error or "".
 static std::string Apply(std::string const& zipData)
 {
     fs::path const dir = AppDir();
@@ -86,18 +85,7 @@ static std::string Apply(std::string const& zipData)
 
     if (files.empty()) { return "the archive is empty"; }
 
-    for (auto const& target : files)
-    {
-        std::error_code ec;
-        fs::path old = target.wstring() + L".old";
-
-        fs::remove(old, ec);
-        if (fs::exists(target)) { fs::rename(target, old, ec); }
-        if (!ec) { fs::rename(target.wstring() + L".new", target, ec); }
-        if (ec) { return "could not replace " + target.u8string() + ": " + ec.message(); }
-    }
-
-    return {};
+    return UpdateInstaller::SwapFiles(files);
 }
 
 // "HTTP 404", or "network error 12029" for a negative status (WinHTTP error,

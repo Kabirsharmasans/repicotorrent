@@ -98,7 +98,8 @@ namespace Core
         template<typename T>
         void Set(std::string const& key, T const& value)
         {
-            SetValue(key, nlohmann::json(value).dump());
+            // dump() throws on a string that is not UTF-8.
+            SetValue(key, nlohmann::json(value).dump(-1, ' ', false, nlohmann::json::error_handler_t::replace));
         }
 
         std::vector<DhtBootstrapNode> GetDhtBootstrapNodes();

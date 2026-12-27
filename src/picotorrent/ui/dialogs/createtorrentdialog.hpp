@@ -40,6 +40,7 @@ namespace Dialogs
 
         void GenerateTorrent(std::unique_ptr<CreateTorrentParams>);
         void OnBrowsePath(wxCommandEvent&);
+        void OnClose(wxCloseEvent&);
         void OnCreateTorrent(wxCommandEvent&);
         void SetEnabledState(bool state);
         void UpdateState();
@@ -61,6 +62,8 @@ namespace Dialogs
 
         std::shared_ptr<BitTorrent::Session> m_session;
         std::thread m_worker;
+        bool m_running = false;
+        bool m_closing = false;
     };
 }
 }

@@ -230,6 +230,7 @@
     "label_details": "Label-details",
     "color": "Kleur",
     "apply_filter": "Filter toepassen",
+    "invalid_label_filter": "Het filter van het label \"{0}\" is geen geldige reguliere expressie.\n\n{1}\n\nGebruik bijvoorbeeld \\.mkv$ voor namen die op .mkv eindigen",
     "queue_position": "#",
     "eta": "ETA",
     "plugins": "Plugins",
