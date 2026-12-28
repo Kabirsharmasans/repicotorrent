@@ -32,6 +32,10 @@ Versions follow [Semantic Versioning](https://semver.org). A release is a
 
 ### Changed
 
+- libtorrent 2.1.3 (from 2.1.1): fixes memory errors in its disk code, a
+  recheck that could use old hashes and file priorities lost when changed
+  quickly. OpenSSL 3.5.10, the long-term support branch (from 3.6.4), and
+  SQLite 3.55.
 - When Windows shuts down, the program asks it to wait until the torrents are
   saved, and no longer closes when the shutdown is called off.
 - The log is written right away, so it is complete after a crash.
