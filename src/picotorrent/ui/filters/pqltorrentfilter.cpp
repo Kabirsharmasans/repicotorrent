@@ -4,10 +4,13 @@
 
 #include <boost/log/trivial.hpp>
 
+// 32-bit Windows: antlr4 has ssize_t as int, wxWidgets as long.
+#define ssize_t antlr4_ssize_t
 #include <antlr4-runtime.h>
 #include <QueryBaseVisitor.h>
 #include <QueryLexer.h>
 #include <QueryParser.h>
+#undef ssize_t
 
 #include "../../bittorrent/torrenthandle.hpp"
 #include "../../bittorrent/torrentstatus.hpp"
