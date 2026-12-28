@@ -174,8 +174,8 @@ restartēšanu; programma to piedāvā.
 
 ![Vispārīgi](images/en-US/preferences-general.png)
 
-- **Valoda** un **Theme** (sistēmas vai gaiša; tumšā tēma seko
-  Windows iestatījumam).
+- **Valoda** un **Motīvs**
+  (Sistēmas, Gaišs, Tumšs).
 - **Skip 'Add torrent' dialog**, **Start RePicoTorrent with Windows**, loga
   **Start position**.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

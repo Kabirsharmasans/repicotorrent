@@ -173,8 +173,8 @@ mulai ulang; program akan menawarkannya.
 
 ![Umum](images/en-US/preferences-general.png)
 
-- **Bahasa** dan **Theme** (sistem atau terang; tema gelap
-  mengikuti pengaturan Windows).
+- **Bahasa** dan **Tema**
+  (Sistem, Terang, Gelap).
 - **Lewati dialog 'Tambah torrent'**, **Jalankan RePicoTorrent saat Windows dinyalakan**,
   **Posisi mulai** jendela.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

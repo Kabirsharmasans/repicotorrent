@@ -174,8 +174,8 @@ programmet tilbyr det.
 
 ![Generelt](images/en-US/preferences-general.png)
 
-- **Språk** og **Theme** (system eller lyst; det mørke temaet
-  følger Windows-innstillingen).
+- **Språk** og **Tema**
+  (System, Lyst, Mørkt).
 - **Hopp over «Legg til torrent»-oppsprett**, **Start RePicoTorrent med Windows**, vinduets
   **Startposisjon**.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

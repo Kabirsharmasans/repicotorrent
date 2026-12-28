@@ -179,8 +179,8 @@ beállítást visszaállít. Egyes változások (nyelv, téma, portok)
 
 ![Általános](images/en-US/preferences-general.png)
 
-- **Nyelv** és **Theme** (rendszer vagy világos; a sötét téma a
-  Windows beállítását követi).
+- **Nyelv** és **Téma**
+  (Rendszer, Világos, Sötét).
 - **'Torrent hozzáadása' párbeszédablak kihagyása**, **RePicoTorrent indítása a Windows-szal**, az ablak
   **Indítás módja** beállítása.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

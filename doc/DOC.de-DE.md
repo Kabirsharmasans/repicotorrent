@@ -179,8 +179,8 @@ einen Neustart; das Programm bietet ihn an.
 
 ![Allgemein](images/en-US/preferences-general.png)
 
-- **Sprache** und **Theme** (System oder hell; das dunkle Design
-  folgt der Windows-Einstellung).
+- **Sprache** und **Design**
+  (System, Hell, Dunkel).
 - **Dialog 'Torrent hinzufügen' überspringen**, **RePicoTorrent mit Windows starten**,
   **Startposition** des Fensters.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

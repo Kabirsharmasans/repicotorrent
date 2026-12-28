@@ -173,8 +173,8 @@ programmet erbjuder det.
 
 ![Allmänt](images/en-US/preferences-general.png)
 
-- **Språk** och **Theme** (system eller ljust; det mörka temat
-  följer Windows-inställningen).
+- **Språk** och **Tema**
+  (System, Ljust, Mörkt).
 - **Skippa 'Lägg till torrent'-dialog**, **Starta RePicoTorrent med Windows**, fönstrets
   **Startposition**.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

@@ -168,8 +168,8 @@ ponownego uruchomienia; program sam je zaproponuje.
 
 ![Ogólne](images/en-US/preferences-general.png)
 
-- **Język** i **Theme** (systemowy lub jasny; ciemny motyw
-  włącza się zgodnie z ustawieniem Windows).
+- **Język** i **Motyw**
+  (Systemowy, Jasny, Ciemny).
 - **Pomiń dialog dodawania torrenta**, **Uruchom RePicoTorrent po starcie systemu**,
   **Pozycja uruchomienia** okna.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

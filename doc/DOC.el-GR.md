@@ -177,8 +177,8 @@ dl > 500kbps
 
 ![Γενικά](images/en-US/preferences-general.png)
 
-- **Γλώσσα** και **Theme** (συστήματος ή φωτεινό· το σκοτεινό θέμα
-  ακολουθεί τη ρύθμιση των Windows).
+- **Γλώσσα** και **Θέμα**
+  (Συστήματος, Φωτεινό, Σκούρο).
 - **Παράκαμψη διαλόγου 'Προσθήκη torrent'**, **Εκκίνηση RePicoTorrent με τα Windows**,
   **Τύπος εκκίνησης** του παραθύρου.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

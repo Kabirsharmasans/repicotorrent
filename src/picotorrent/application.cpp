@@ -6,7 +6,6 @@
 #include <wx/ipc.h>
 #include <wx/msw/darkmode.h>
 #include <wx/persist.h>
-#include <wx/renderer.h>
 #include <wx/snglinst.h>
 #include <wx/taskbarbutton.h>
 
@@ -25,79 +24,15 @@
 using json = nlohmann::json;
 using pt::Application;
 
-
 namespace
 {
-    // wx paints the menu bar (0x6d6d6d) and the outlines of notebook tabs
-    // (0x626262) light gray, which glares next to the 0x202020 windows.
+    // The default gray frames of groups and progress bars glare on the dark
+    // background.
     class DarkModeSettings : public wxDarkModeSettings
     {
     public:
-        wxColour GetColour(wxSystemColour index) override
-        {
-            // Only used for the notebook tab outlines.
-            if (index == wxSYS_COLOUR_MENUBAR) { return wxColour(0x3c3c3c); }
-            return wxDarkModeSettings::GetColour(index);
-        }
-
-        wxColour GetMenuColour(wxMenuColour which) override
-        {
-            switch (which)
-            {
-            case wxMenuColour::StandardBg: return wxColour(0x2b2b2b);
-            case wxMenuColour::HotBg: return wxColour(0x404040);
-            default: return wxDarkModeSettings::GetMenuColour(which);
-            }
-        }
-
         wxPen GetBorderPen() override { return wxPen(wxColour(0x3c3c3c)); }
     };
-
-    // The native PROGRESS theme has no dark variant and draws a white bar in
-    // every list with a progress column.
-    class DarkGaugeRenderer : public wxDelegateRendererNative
-    {
-    public:
-        // The default constructor delegates to the generic renderer, which
-        // draws the owner-drawn dark check boxes black on black.
-        DarkGaugeRenderer() : wxDelegateRendererNative(wxRendererNative::GetDefault()) { }
-
-        void DrawGauge(wxWindow*, wxDC& dc, const wxRect& rect, int value, int max, int) override
-        {
-            wxDCPenChanger pen(dc, wxColour(0x3c3c3c));
-            wxDCBrushChanger brush(dc, wxColour(0x2b2b2b));
-            dc.DrawRectangle(rect);
-
-            if (max <= 0 || value <= 0) { return; }
-
-            wxRect fill(rect);
-            fill.Deflate(1);
-            fill.width = static_cast<int>(static_cast<long long>(fill.width) * std::min(value, max) / max);
-
-            dc.SetPen(*wxTRANSPARENT_PEN);
-            dc.SetBrush(wxColour(48, 140, 70));
-            dc.DrawRectangle(fill);
-        }
-    };
-
-    // wxBORDER_THEME - the default for lists, text fields and the property
-    // grid - draws the light EDIT theme frame even in dark mode, and the
-    // sunken 3D edge of list boxes is light too: a white outline around every
-    // one of them. A simple border is drawn in a dim gray instead.
-    void darkenThemeBorders(wxWindow* window)
-    {
-        wxBorder const border = window->GetBorder();
-
-        if (border == wxBORDER_THEME || border == wxBORDER_SUNKEN)
-        {
-            window->SetWindowStyleFlag((window->GetWindowStyleFlag() & ~wxBORDER_MASK) | wxBORDER_SIMPLE);
-        }
-
-        for (wxWindow* child : window->GetChildren())
-        {
-            darkenThemeBorders(child);
-        }
-    }
 }
 
 Application::Application()
@@ -113,23 +48,6 @@ Application::~Application()
     {
         delete plugin;
     }
-}
-
-int Application::FilterEvent(wxEvent& event)
-{
-    // Every dialog and frame passes through here right before it appears,
-    // with all its controls created.
-    if (m_darkMode
-        && event.GetEventType() == wxEVT_SHOW
-        && static_cast<wxShowEvent&>(event).IsShown())
-    {
-        if (auto tlw = wxDynamicCast(event.GetEventObject(), wxTopLevelWindow))
-        {
-            darkenThemeBorders(tlw);
-        }
-    }
-
-    return Event_Skip;
 }
 
 bool Application::OnCmdLineParsed(wxCmdLineParser& parser)
@@ -209,12 +127,8 @@ bool Application::OnInit()
     // Load theme
     if (cfg->IsDarkMode())
     {
-        m_darkMode = wxApp::MSWEnableDarkMode(0, new DarkModeSettings());
-
-        // The renderer slot initializes itself on first use and replaces
-        // whatever was Set() before that - initialize it first.
-        wxRendererNative::Get();
-        wxRendererNative::Set(new DarkGaugeRenderer());
+        // Always: whether to follow Windows is decided in IsDarkMode().
+        wxApp::MSWEnableDarkMode(wxApp::DarkMode_Always, new DarkModeSettings());
     }
 
     // Load plugins

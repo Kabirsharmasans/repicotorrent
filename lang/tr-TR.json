@@ -1,4 +1,8 @@
 {
+    "theme": "Tema",
+    "follow_system_theme": "Sistem",
+    "light_theme": "Açık",
+    "dark_theme": "Koyu",
     "name": "Ad",
     "size": "Boyut",
     "status": "Durum",

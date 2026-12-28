@@ -1,4 +1,8 @@
 {
+    "theme": "Motív",
+    "follow_system_theme": "Podľa systému",
+    "light_theme": "Svetlý",
+    "dark_theme": "Tmavý",
     "move": "Presunúť",
     "name": "Názov",
     "size": "Veľkosť",

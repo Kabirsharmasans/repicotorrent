@@ -1,4 +1,8 @@
 {
+    "theme": "Motiv",
+    "follow_system_theme": "Podle systému",
+    "light_theme": "Světlý",
+    "dark_theme": "Tmavý",
     "queue_position": "#",
     "size": "Velikost",
     "status": "Stav",

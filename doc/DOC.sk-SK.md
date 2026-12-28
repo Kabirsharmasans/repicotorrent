@@ -169,8 +169,8 @@ program ho ponúkne.
 
 ![Všeobecné](images/en-US/preferences-general.png)
 
-- **Jazyk** a **Theme** (systémový alebo svetlý; tmavý motív sa
-  riadi nastavením Windows).
+- **Jazyk** a **Motív**
+  (Podľa systému, Svetlý, Tmavý).
 - **Preskočiť dialóg "Pridať torrent"**, **Spustiť RePicoTorrent pri štarte Windows**,
   **Štartovacia pozícia** okna.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

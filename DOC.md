@@ -171,8 +171,8 @@ program offers it.
 
 ![General](doc/images/en-US/preferences-general.png)
 
-- **Language** and **Theme** (system or light; the dark theme
-  follows the Windows setting).
+- **Language** and **Theme**
+  (System, Light, Dark).
 - **Skip 'Add torrent' dialog**, **Start RePicoTorrent with Windows**,
   **Start position** of the window.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**: Windows

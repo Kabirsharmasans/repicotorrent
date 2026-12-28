@@ -173,8 +173,8 @@ riavvio; il programma lo propone.
 
 ![Generale](images/en-US/preferences-general.png)
 
-- **Lingua** e **Theme** (sistema o chiaro; il tema scuro segue
-  l'impostazione di Windows).
+- **Lingua** e **Tema**
+  (Sistema, Chiaro, Scuro).
 - **Salta finestra 'Aggiungi torrent'**, **Esegui RePicoTorrent all'avvio di Windows**,
   **Posizione iniziale** della finestra.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

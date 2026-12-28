@@ -175,8 +175,8 @@ herstart; het programma biedt die aan.
 
 ![Algemeen](images/en-US/preferences-general.png)
 
-- **Taal** en **Theme** (systeem of licht; het donkere thema
-  volgt de instelling van Windows).
+- **Taal** en **Thema**
+  (Systeem, Licht, Donker).
 - **'Torrent toevoegen' overslaan**, **RePicoTorrent automatisch starten met Windows**,
   **Startpositie** van het venster.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

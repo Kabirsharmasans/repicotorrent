@@ -176,8 +176,8 @@ dl > 500kbps
 
 ![Ընդհանուր](images/en-US/preferences-general.png)
 
-- **Լեզու** և **Theme** (համակարգային կամ բաց. մուգ թեման հետևում
-  է Windows-ի կարգավորմանը)։
+- **Լեզու** և **Թեմա**
+  (Համակարգի, Բաց, Մուգ)։
 - **Skip 'Add torrent' dialog**, **Մեկնարկել RePicoTorrent-ը Windows-ի հետ։**, պատուհանի
   **Սկսման դիրքը**։
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

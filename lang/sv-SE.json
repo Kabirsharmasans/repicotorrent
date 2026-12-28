@@ -1,4 +1,8 @@
 {
+    "theme": "Tema",
+    "follow_system_theme": "System",
+    "light_theme": "Ljust",
+    "dark_theme": "Mörkt",
     "invalid_label_filter": "Filtret för etiketten ”{0}” är inte ett giltigt reguljärt uttryck.\n\n{1}\n\nTill exempel, för namn som slutar på .mkv använd \\.mkv$",
     "name": "Namn",
     "queue_position": "#",

@@ -1,4 +1,8 @@
 {
+    "theme": "Tema",
+    "follow_system_theme": "Sustav",
+    "light_theme": "Svijetla",
+    "dark_theme": "Tamna",
     "queue_position": "#",
     "size": "Veličina",
     "status": "Stanje",

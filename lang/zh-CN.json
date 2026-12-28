@@ -1,4 +1,8 @@
 {
+    "theme": "主题",
+    "follow_system_theme": "跟随系统",
+    "light_theme": "浅色",
+    "dark_theme": "深色",
     "invalid_label_filter": "标签“{0}”的过滤器不是有效的正则表达式。\n\n{1}\n\n例如，匹配以 .mkv 结尾的名称请使用 \\.mkv$",
     "name": "名称",
     "size": "大小",

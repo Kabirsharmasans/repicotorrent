@@ -1,4 +1,8 @@
 {
+    "theme": "السمة",
+    "follow_system_theme": "النظام",
+    "light_theme": "فاتح",
+    "dark_theme": "داكن",
     "queue_position": "#",
     "size": "الحجم",
     "status": "الحالة",

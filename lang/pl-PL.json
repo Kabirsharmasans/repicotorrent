@@ -1,4 +1,8 @@
 {
+    "theme": "Motyw",
+    "follow_system_theme": "Systemowy",
+    "light_theme": "Jasny",
+    "dark_theme": "Ciemny",
     "name": "Nazwa",
     "size": "Rozmiar",
     "progress": "Postęp",

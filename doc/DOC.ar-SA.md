@@ -163,8 +163,8 @@ dl > 500kbps
 
 ![عام](images/en-US/preferences-general.png)
 
-- **اللغة** و**Theme** (النظام أو فاتحة؛ السمة الداكنة تتبع إعداد
-  Windows).
+- **اللغة** و**السمة**
+  (النظام, فاتح, داكن).
 - **تخطي واجهة إضافة بذرة** و**بدأ بيكوتورنت مع نظام تشغيل النوافد** و**بدأ التحديد**
 - **Open .torrent files with RePicoTorrent** و**Open magnet links with RePicoTorrent**
   للنافذة.

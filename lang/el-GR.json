@@ -1,4 +1,8 @@
 {
+    "theme": "Θέμα",
+    "follow_system_theme": "Συστήματος",
+    "light_theme": "Φωτεινό",
+    "dark_theme": "Σκούρο",
     "name": "Όνομα",
     "size": "Μέγεθος",
     "status": "Κατάσταση",

@@ -335,6 +335,7 @@
     "unknown": "Неизвестно",
     "theme": "Тема",
     "light_theme": "Светлая",
+    "dark_theme": "Тёмная",
     "follow_system_theme": "Системная",
     "filter_error": "Ошибка фильтра",
     "torrent_files": "Торрент-файлы",

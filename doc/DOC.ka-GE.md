@@ -174,8 +174,8 @@ dl > 500kbps
 
 ![ზოგადი](images/en-US/preferences-general.png)
 
-- **ენა** და **Theme** (სისტემური ან ღია; მუქი თემა Windows-ის
-  პარამეტრს მიჰყვება).
+- **ენა** და **თემა**
+  (სისტემის, ღია, მუქი).
 - **Skip 'Add torrent' dialog**, **RePicoTorrent-ის ჩართვა Windows-სთან ერთად**, ფანჯრის
   **დაწყების პოზიცია**.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

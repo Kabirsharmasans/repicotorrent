@@ -1,4 +1,8 @@
 {
+    "theme": "Temă",
+    "follow_system_theme": "Sistem",
+    "light_theme": "Luminoasă",
+    "dark_theme": "Întunecată",
     "invalid_label_filter": "Filtrul etichetei „{0}” nu este o expresie regulată validă.\n\n{1}\n\nDe exemplu, pentru nume care se termină în .mkv folosiți \\.mkv$",
     "name": "Nume",
     "size": "Mărime",

@@ -170,8 +170,8 @@ program ga nudi.
 
 ![Općenito](images/en-US/preferences-general.png)
 
-- **Jezik** i **Theme** (sustavna ili svijetla; tamna tema prati
-  postavku Windowsa).
+- **Jezik** i **Tema**
+  (Sustav, Svijetla, Tamna).
 - **Preskoči 'dodaj torrent' dijalog**, **Pokreni RePicoTorrent s Windows**,
   **Početna pozicija** prozora.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

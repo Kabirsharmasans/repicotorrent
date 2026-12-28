@@ -1,4 +1,8 @@
 {
+    "theme": "Motīvs",
+    "follow_system_theme": "Sistēmas",
+    "light_theme": "Gaišs",
+    "dark_theme": "Tumšs",
     "invalid_label_filter": "Etiķetes „{0}” filtrs nav derīga regulārā izteiksme.\n\n{1}\n\nPiemēram, nosaukumiem, kas beidzas ar .mkv, lietojiet \\.mkv$",
     "upload_gb_per_hour": "Augšupielāde GB/h",
     "upload_gb_per_day": "Augšupielāde GB/dienā",

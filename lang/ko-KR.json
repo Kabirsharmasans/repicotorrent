@@ -1,4 +1,8 @@
 {
+    "theme": "테마",
+    "follow_system_theme": "시스템",
+    "light_theme": "밝게",
+    "dark_theme": "어둡게",
     "invalid_label_filter": "레이블 \"{0}\"의 필터가 올바른 정규식이 아닙니다.\n\n{1}\n\n예를 들어 .mkv로 끝나는 이름에는 \\.mkv$ 를 사용하세요",
     "name": "이름",
     "size": "크기",

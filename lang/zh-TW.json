@@ -1,4 +1,8 @@
 {
+    "theme": "佈景主題",
+    "follow_system_theme": "跟隨系統",
+    "light_theme": "淺色",
+    "dark_theme": "深色",
     "invalid_label_filter": "標籤「{0}」的篩選器不是有效的規則運算式。\n\n{1}\n\n例如，比對以 .mkv 結尾的名稱請使用 \\.mkv$",
     "checking_for_update": "正在檢查更新…",
     "update_check_failed": "無法檢查更新（{0}）。",

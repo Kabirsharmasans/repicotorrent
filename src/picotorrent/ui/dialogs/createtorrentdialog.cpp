@@ -183,7 +183,7 @@ CreateTorrentDialog::CreateTorrentDialog(wxWindow* parent, wxWindowID id, std::s
     this->Bind(ptEVT_CREATE_TORRENT_THREAD_START,
         [this](wxThreadEvent&)
         {
-            m_status->SetLabel(fmt::format(i18n("status_s"), i18n("status_adding_files")));
+            m_status->ChangeValue(fmt::format(i18n("status_s"), i18n("status_adding_files")));
             this->SetEnabledState(false);
         });
 
@@ -199,7 +199,7 @@ CreateTorrentDialog::CreateTorrentDialog(wxWindow* parent, wxWindowID id, std::s
             std::string err = evt.GetPayload<std::string>();
             wxMessageBox(Utils::toStdWString(err), "RePicoTorrent", wxICON_ERROR, this);
 
-            m_status->SetLabel(fmt::format(i18n("status_s"), Utils::toStdWString(err)));
+            m_status->ChangeValue(fmt::format(i18n("status_s"), Utils::toStdWString(err)));
         });
 
     this->Bind(ptEVT_CREATE_TORRENT_THREAD_STOP,
@@ -211,7 +211,7 @@ CreateTorrentDialog::CreateTorrentDialog(wxWindow* parent, wxWindowID id, std::s
             this->SetCursor(wxCURSOR_DEFAULT);
             this->SetEnabledState(true);
 
-            m_status->SetLabel(fmt::format(i18n("status_s"), i18n("status_saving_torrent")));
+            m_status->ChangeValue(fmt::format(i18n("status_s"), i18n("status_saving_torrent")));
 
             wxFileDialog save(
                 this,
@@ -223,7 +223,7 @@ CreateTorrentDialog::CreateTorrentDialog(wxWindow* parent, wxWindowID id, std::s
 
             if (save.ShowModal() != wxID_OK)
             {
-                m_status->SetLabel(fmt::format(i18n("status_s"), i18n("status_ready")));
+                m_status->ChangeValue(fmt::format(i18n("status_s"), i18n("status_ready")));
                 return;
             }
 
@@ -263,7 +263,7 @@ CreateTorrentDialog::CreateTorrentDialog(wxWindow* parent, wxWindowID id, std::s
         [this](wxThreadEvent& evt)
         {
             auto pp = evt.GetPayload<ProgressPayload>();
-            m_status->SetLabel(
+            m_status->ChangeValue(
                 fmt::format(
                     i18n("status_s"),
                     fmt::format(
@@ -467,13 +467,13 @@ void CreateTorrentDialog::UpdateState()
 {
     if (m_path->GetValue().IsEmpty())
     {
-        m_status->SetLabel(
+        m_status->ChangeValue(
             fmt::format(i18n("status_s"), i18n("status_select_file_or_directory")));
         m_create->Disable();
     }
     else
     {
-        m_status->SetLabel(
+        m_status->ChangeValue(
             fmt::format(i18n("status_s"), i18n("status_ready")));
         m_create->Enable();
     }

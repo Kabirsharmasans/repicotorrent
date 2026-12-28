@@ -141,7 +141,7 @@ dl > 500kbps
 
 ![全般](images/en-US/preferences-general.png)
 
-- **言語** と **Theme**（システムまたはライト。ダークテーマは Windows の設定に従います）。
+- **言語** と **テーマ**（システム、ライト、ダーク）。
 - **Skip 'Add torrent' dialog**、**WindowsかたわらにRePicoTorrentを起動する**、ウィンドウの **開始位置**。
 - **Open .torrent files with RePicoTorrent**、**Open magnet links with RePicoTorrent**
 - **Show RePicoTorrent in notification area**、および最小化や閉じる操作でそこに隠すかどうか。

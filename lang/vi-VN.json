@@ -1,4 +1,8 @@
 {
+    "theme": "Giao diện",
+    "follow_system_theme": "Hệ thống",
+    "light_theme": "Sáng",
+    "dark_theme": "Tối",
     "invalid_label_filter": "Bộ lọc của nhãn \"{0}\" không phải là biểu thức chính quy hợp lệ.\n\n{1}\n\nVí dụ, với tên kết thúc bằng .mkv hãy dùng \\.mkv$",
     "checking_for_update": "Đang kiểm tra cập nhật…",
     "update_check_failed": "Không thể kiểm tra cập nhật ({0}).",

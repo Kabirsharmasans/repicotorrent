@@ -1,4 +1,8 @@
 {
+    "theme": "Teema",
+    "follow_system_theme": "Süsteemi järgi",
+    "light_theme": "Hele",
+    "dark_theme": "Tume",
     "queue_position": "#",
     "status": "Olek",
     "dl": "AL",

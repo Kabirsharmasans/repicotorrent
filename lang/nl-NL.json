@@ -1,4 +1,8 @@
 {
+    "theme": "Thema",
+    "follow_system_theme": "Systeem",
+    "light_theme": "Licht",
+    "dark_theme": "Donker",
     "name": "Naam",
     "size": "Grootte",
     "progress": "Voortgang",

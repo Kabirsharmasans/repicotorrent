@@ -173,8 +173,8 @@ programul o propune.
 
 ![General](images/en-US/preferences-general.png)
 
-- **Limbă** și **Theme** (sistem sau luminoasă; tema întunecată
-  urmează setarea Windows).
+- **Limbă** și **Temă**
+  (Sistem, Luminoasă, Întunecată).
 - **Skip 'Add torrent' dialog**, **Pornește RePicoTorrent cu Windows**,
   **Poziție de pornire** a ferestrei.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

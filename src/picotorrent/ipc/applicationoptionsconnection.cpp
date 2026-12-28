@@ -51,8 +51,8 @@ bool ApplicationOptionsConnection::OnExecute(const wxString&, const void *data, 
                 frame->Restore();
             }
 
-            frame->Raise();
             frame->Show();
+            frame->Raise();
             frame->HandleParams(options);
         });
 

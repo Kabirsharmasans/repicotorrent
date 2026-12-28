@@ -1,4 +1,8 @@
 {
+    "theme": "Téma",
+    "follow_system_theme": "Rendszer",
+    "light_theme": "Világos",
+    "dark_theme": "Sötét",
     "invalid_label_filter": "A(z) „{0}” címke szűrője nem érvényes reguláris kifejezés.\n\n{1}\n\nPéldául a .mkv végű nevekhez: \\.mkv$",
     "name": "Név",
     "size": "Méret",

@@ -1,4 +1,8 @@
 {
+    "theme": "テーマ",
+    "follow_system_theme": "システム",
+    "light_theme": "ライト",
+    "dark_theme": "ダーク",
     "invalid_label_filter": "ラベル「{0}」のフィルターは正しい正規表現ではありません。\n\n{1}\n\nたとえば .mkv で終わる名前には \\.mkv$ と入力します",
     "upload_gb_per_hour": "アップロード GB/時",
     "upload_gb_per_day": "アップロード GB/日",

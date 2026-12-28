@@ -1,4 +1,8 @@
 {
+    "theme": "थीम",
+    "follow_system_theme": "सिस्टम",
+    "light_theme": "हल्का",
+    "dark_theme": "गहरा",
     "torrent": "टॉरन्ट",
     "browse": "…",
     "add_torrent_s": "टॉरन्ट डालें",

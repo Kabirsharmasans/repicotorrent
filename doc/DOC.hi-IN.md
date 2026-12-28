@@ -167,8 +167,8 @@ dl > 500kbps
 
 ![सामान्य](images/en-US/preferences-general.png)
 
-- **भाषा** और **Theme** (सिस्टम या हल्की; गहरी थीम Windows की
-  सेटिंग का पालन करती है)।
+- **भाषा** और **थीम**
+  (सिस्टम, हल्का, गहरा)।
 - **छोड़ें 'धार जोड़ें' संवाद**, **Windows के साथ RePicoTorrent शुरू करें**, विंडो की
   **प्रारंभ स्थान**।
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

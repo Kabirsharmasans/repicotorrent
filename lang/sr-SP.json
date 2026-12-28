@@ -1,4 +1,8 @@
 {
+    "theme": "Tema",
+    "follow_system_theme": "Sistem",
+    "light_theme": "Svetla",
+    "dark_theme": "Tamna",
     "proxy_peer_connections": "Proxy peer konekcije",
     "sequential_download": "Sekvencijalno preuzimanje",
     "checking_for_update": "Traženje ažuriranja…",

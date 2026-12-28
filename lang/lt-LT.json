@@ -1,4 +1,8 @@
 {
+    "theme": "Tema",
+    "follow_system_theme": "Sistemos",
+    "light_theme": "Šviesi",
+    "dark_theme": "Tamsi",
     "name": "Pavadinimas",
     "queue_position": "Nr.",
     "size": "Dydis",

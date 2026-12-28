@@ -171,8 +171,8 @@ dl > 500kbps
 
 ![Общи](images/en-US/preferences-general.png)
 
-- **Език** и **Theme** (системна или светла; тъмната тема
-  следва настройката на Windows).
+- **Език** и **Тема**
+  (Системна, Светла, Тъмна).
 - **Пропускане на диалог „Добавяне на торент“**, **Стартиране на RePicoTorrent с Windows**,
   **Режим на стартиране** на прозореца.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

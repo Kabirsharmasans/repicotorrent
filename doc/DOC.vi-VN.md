@@ -170,8 +170,8 @@ chương trình sẽ đề nghị.
 
 ![Chung](images/en-US/preferences-general.png)
 
-- **Ngôn ngữ** và **Theme** (hệ thống hoặc sáng; giao diện tối theo
-  cài đặt của Windows).
+- **Ngôn ngữ** và **Giao diện**
+  (Hệ thống, Sáng, Tối).
 - **Bỏ qua cửa sổ "Thêm file torrent"**, **Khởi động RePicoTorrent cùng Windows**,
   **Start position** của cửa sổ.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

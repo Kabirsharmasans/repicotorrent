@@ -3,6 +3,26 @@
 Versions follow [Semantic Versioning](https://semver.org). A release is a
 `vX.Y.Z` tag; its notes are the matching section below.
 
+## Unreleased
+
+### Added
+
+- **Preferences > General > Theme** has a dark theme that does not depend on
+  the Windows setting. The theme names are translated into every language.
+
+### Changed
+
+- wxWidgets 3.4.0 instead of a development snapshot from May 2023. The dark
+  theme is now drawn by wxWidgets itself: the selected page in the list of
+  **Preferences** is no longer a white bar without a name, number fields
+  lost their white frames, and the torrent list has its horizontal scroll
+  bar back.
+
+### Fixed
+
+- The Add magnet link and Add tracker dialogs opened with an error message
+  while another program held the clipboard.
+
 ## 0.28.3
 
 ### Fixed

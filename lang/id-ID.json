@@ -1,4 +1,8 @@
 {
+    "theme": "Tema",
+    "follow_system_theme": "Sistem",
+    "light_theme": "Terang",
+    "dark_theme": "Gelap",
     "name": "Nama",
     "queue_position": "#",
     "size": "Ukuran",

@@ -98,6 +98,9 @@ option(WITH_STATIC_CRT "" Off)
 set(wxBUILD_SHARED        OFF   CACHE BOOL   "" FORCE)
 set(wxBUILD_COMPATIBILITY "3.2" CACHE STRING "" FORCE)
 set(wxUSE_EXCEPTIONS      OFF   CACHE BOOL   "" FORCE)
+# Not used: a library more to link, and a WebView2 SDK download.
+set(wxUSE_LIBWEBP         OFF   CACHE STRING "" FORCE)
+set(wxUSE_WEBVIEW         OFF   CACHE BOOL   "" FORCE)
 # --------------------
 
 # vendor libs

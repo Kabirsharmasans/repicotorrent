@@ -175,8 +175,8 @@ reiniciar; el programa ho ofereix.
 
 ![General](images/en-US/preferences-general.png)
 
-- **Idioma** i **Theme** (sistema o clar; el tema fosc segueix la
-  configuració de Windows).
+- **Idioma** i **Tema**
+  (Sistema, Clar, Fosc).
 - **Skip 'Add torrent' dialog**, **Inicia RePicoTorrent amb Windows**,
   **Pisició d'inici** de la finestra.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

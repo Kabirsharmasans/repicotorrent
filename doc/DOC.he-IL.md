@@ -162,8 +162,8 @@ dl > 500kbps
 
 ![כללי](images/en-US/preferences-general.png)
 
-- **שפה** ו-**Theme** (מערכת או בהירה; ערכת הנושא הכהה עוקבת
-  אחר הגדרת Windows).
+- **שפה** ו-**ערכת נושא**
+  (מערכת, בהיר, כהה).
 - **דלג על חלון 'הוסף טורנט'**, **התחל RePicoTorrent עם חלונות**,
   **מיקום הפעלה** של החלון.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

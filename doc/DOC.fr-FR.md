@@ -178,8 +178,8 @@ redémarrage ; le programme le propose.
 
 ![Général](images/en-US/preferences-general.png)
 
-- **Langue** et **Theme** (système ou clair ; le thème sombre suit
-  le réglage de Windows).
+- **Langue** et **Thème**
+  (Système, Clair, Sombre).
 - **Ignorer la boîte de dialogue « Ajouter un torrent »**, **Démarrer RePicoTorrent avec Windows**,
   **Position de démarrage** de la fenêtre.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

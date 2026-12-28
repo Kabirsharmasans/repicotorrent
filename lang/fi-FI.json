@@ -1,4 +1,8 @@
 {
+    "theme": "Teema",
+    "follow_system_theme": "Järjestelmä",
+    "light_theme": "Vaalea",
+    "dark_theme": "Tumma",
     "invalid_label_filter": "Tunnisteen ”{0}” suodatin ei ole kelvollinen säännöllinen lauseke.\n\n{1}\n\nEsimerkiksi .mkv-päätteisille nimille käytä \\.mkv$",
     "name": "Nimi",
     "size": "Koko",

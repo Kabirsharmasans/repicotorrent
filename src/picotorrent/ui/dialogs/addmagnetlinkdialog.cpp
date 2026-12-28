@@ -5,6 +5,7 @@
 #include <boost/log/trivial.hpp>
 #include <libtorrent/magnet_uri.hpp>
 #include <wx/clipbrd.h>
+#include <wx/log.h>
 #include <wx/tokenzr.h>
 
 #include "../translator.hpp"
@@ -40,6 +41,9 @@ AddMagnetLinkDialog::AddMagnetLinkDialog(wxWindow* parent, wxWindowID id)
 
     if (auto clipboard = wxClipboard::Get())
     {
+        // Prefilling is a convenience: a busy clipboard is not worth an error.
+        wxLogNull noLog;
+
         if (clipboard->Open())
         {
             wxTextDataObject data;

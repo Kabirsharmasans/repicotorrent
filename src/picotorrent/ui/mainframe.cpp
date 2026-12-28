@@ -1035,8 +1035,8 @@ void MainFrame::OnTaskBarLeftDown(wxTaskBarIconEvent&)
         this->Restore();
     }
 
-    this->Raise();
     this->Show();
+    this->Raise();
     this->SendSizeEvent();
 }
 

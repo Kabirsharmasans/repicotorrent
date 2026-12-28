@@ -173,8 +173,8 @@ dl > 500kbps
 
 ![සාමාන්‍ය](images/en-US/preferences-general.png)
 
-- **Language** සහ **Theme** (පද්ධතිය හෝ ලා; අඳුරු තේමාව Windows
-  සැකසුම අනුගමනය කරයි).
+- **Language** සහ **තේමාව**
+  (පද්ධතිය, ලා, අඳුරු).
 - **Skip 'Add torrent' dialog**, **Start RePicoTorrent with Windows**, කවුළුවේ
   **Start position**.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

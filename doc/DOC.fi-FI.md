@@ -178,8 +178,8 @@ uudelleenkäynnistyksen; ohjelma tarjoaa sitä.
 
 ![Yleiset](images/en-US/preferences-general.png)
 
-- **Kieli** ja **Theme** (järjestelmä tai vaalea; tumma teema
-  seuraa Windowsin asetusta).
+- **Kieli** ja **Teema**
+  (Järjestelmä, Vaalea, Tumma).
 - **Ohita 'Lisää torrentti' -dialogi**, **Käynnistä Windowsin käynnistyessä**, ikkunan
   **Käynnistä tilaan**.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

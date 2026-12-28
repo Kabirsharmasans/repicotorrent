@@ -1,4 +1,8 @@
 {
+    "theme": "ערכת נושא",
+    "follow_system_theme": "מערכת",
+    "light_theme": "בהיר",
+    "dark_theme": "כהה",
     "http": "HTTP",
     "preferences": "העדפות",
     "advanced": "מתקדם",

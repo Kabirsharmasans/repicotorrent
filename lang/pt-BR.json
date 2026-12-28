@@ -1,4 +1,8 @@
 {
+    "theme": "Tema",
+    "follow_system_theme": "Sistema",
+    "light_theme": "Claro",
+    "dark_theme": "Escuro",
     "name": "Nome",
     "size": "Tamanho",
     "progress": "Progresso",

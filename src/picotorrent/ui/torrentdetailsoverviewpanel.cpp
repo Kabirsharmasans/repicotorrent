@@ -184,7 +184,7 @@ TorrentDetailsOverviewPanel::TorrentDetailsOverviewPanel(wxWindow* parent, wxWin
 
     if (showPieceProgress)
     {
-        m_pieceProgress = new Widgets::PieceProgressBar(this, wxID_ANY, m_isDarkMode);
+        m_pieceProgress = new Widgets::PieceProgressBar(this, wxID_ANY);
         m_mainSizer->Add(m_pieceProgress, 0, wxEXPAND | wxTOP | wxRIGHT | wxLEFT, FromDIP(5));
     }
     
@@ -311,7 +311,7 @@ void TorrentDetailsOverviewPanel::UpdateView(int cols, bool showPieceProgress)
 {
     if (showPieceProgress && m_pieceProgress == nullptr)
     {
-        m_pieceProgress = new Widgets::PieceProgressBar(this, wxID_ANY, m_isDarkMode);
+        m_pieceProgress = new Widgets::PieceProgressBar(this, wxID_ANY);
         m_mainSizer->Insert(0, m_pieceProgress, 0, wxEXPAND | wxTOP | wxRIGHT | wxLEFT, FromDIP(5));
     }
     else if (!showPieceProgress && m_pieceProgress != nullptr)

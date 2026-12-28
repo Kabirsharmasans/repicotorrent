@@ -237,7 +237,7 @@ bool Configuration::IsSystemDarkMode()
 
 bool Configuration::IsDarkMode()
 {
-    return Configuration::Get<std::string>("theme_id").value_or("system") == "light"
-        ? false
-        : Configuration::IsSystemDarkMode();
+    std::string const theme = Get<std::string>("theme_id").value_or("system");
+
+    return theme == "dark" || (theme != "light" && IsSystemDarkMode());
 }

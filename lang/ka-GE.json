@@ -1,4 +1,8 @@
 {
+    "theme": "თემა",
+    "follow_system_theme": "სისტემის",
+    "light_theme": "ღია",
+    "dark_theme": "მუქი",
     "invalid_label_filter": "იარლიყის „{0}“ ფილტრი არასწორი რეგულარული გამოსახულებაა.\n\n{1}\n\nმაგალითად, .mkv-ით დამთავრებული სახელებისთვის გამოიყენეთ \\.mkv$",
     "upload_gb_per_hour": "ატვირთვა GB/სთ",
     "upload_gb_per_day": "ატვირთვა GB/დღე",

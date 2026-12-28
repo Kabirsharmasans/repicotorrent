@@ -1,4 +1,8 @@
 {
+    "theme": "Design",
+    "follow_system_theme": "System",
+    "light_theme": "Hell",
+    "dark_theme": "Dunkel",
     "size": "Größe",
     "progress": "Fortschritt",
     "eta": "Verbleibende Zeit",

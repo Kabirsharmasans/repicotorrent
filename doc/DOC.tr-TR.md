@@ -170,8 +170,8 @@ başlatma gerektirir; program bunu önerir.
 
 ![Genel](images/en-US/preferences-general.png)
 
-- **Dil** ve **Theme** (sistem veya açık; koyu tema Windows
-  ayarını izler).
+- **Dil** ve **Tema**
+  (Sistem, Açık, Koyu).
 - **'Torrent ekle' diyaloğunu atla**, **RePicoTorrent'i Windows ile beraber başlat**, pencerenin
   **Başlangıç Durumu** ayarı.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

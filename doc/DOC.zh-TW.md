@@ -141,7 +141,7 @@ dl > 500kbps
 
 ![一般](images/en-US/preferences-general.png)
 
-- **Language** 和 **Theme**（跟隨系統或淺色；深色佈景主題跟隨 Windows 設定）。
+- **Language** 和 **佈景主題**（跟隨系統、淺色、深色）。
 - **Skip 'Add torrent' dialog**、**Start RePicoTorrent with Windows**、視窗的 **Start position**。
 - **Open .torrent files with RePicoTorrent**、**Open magnet links with RePicoTorrent**
 - **Show RePicoTorrent in notification area**，以及最小化或關閉視窗時是否隱藏到那裡。

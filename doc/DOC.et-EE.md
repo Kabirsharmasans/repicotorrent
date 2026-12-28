@@ -173,8 +173,8 @@ programm pakub seda ise.
 
 ![Üldine](images/en-US/preferences-general.png)
 
-- **Keel** ja **Theme** (süsteemi või hele; tume teema järgib
-  Windowsi seadet).
+- **Keel** ja **Teema**
+  (Süsteemi järgi, Hele, Tume).
 - **Skip 'Add torrent' dialog**, **Käivita RePicoTorrent koos Windowsiga**, akna
   **Stardi positsioon**.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

@@ -172,8 +172,8 @@ paleisti iš naujo; programa tai pasiūlo.
 
 ![Bendri](images/en-US/preferences-general.png)
 
-- **Kalba** ir **Theme** (sistemos arba šviesi; tamsi tema seka
-  Windows nustatymą).
+- **Kalba** ir **Tema**
+  (Sistemos, Šviesi, Tamsi).
 - **Nerodyti torento pridėjimo lango**, **Paleisti „RePicoTorrent“ kartu su „Windows“**, lango
   **Pradinė būsena**.
 - **Open .torrent files with RePicoTorrent**, **Open magnet links with RePicoTorrent**

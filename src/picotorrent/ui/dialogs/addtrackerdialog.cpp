@@ -1,6 +1,7 @@
 #include "addtrackerdialog.hpp"
 
 #include <wx/clipbrd.h>
+#include <wx/log.h>
 
 #include "../translator.hpp"
 
@@ -39,6 +40,9 @@ AddTrackerDialog::AddTrackerDialog(wxWindow* parent, wxWindowID id)
 
     if (auto clipboard = wxClipboard::Get())
     {
+        // Prefilling is a convenience: a busy clipboard is not worth an error.
+        wxLogNull noLog;
+
         if (clipboard->Open())
         {
             wxTextDataObject data;
