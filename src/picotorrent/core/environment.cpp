@@ -206,36 +206,38 @@ bool Environment::IsInstalled()
         return false;
     }
 
-    TCHAR installDirectory[MAX_PATH];
-    DWORD bufSize = MAX_PATH;
+    TCHAR installDirectory[MAX_PATH] = { 0 };
+    DWORD type = 0;
+    DWORD bufSize = sizeof(installDirectory) - sizeof(TCHAR);
 
     lStatus = RegQueryValueEx(
         hKey,
         L"InstallDirectory",
         NULL,
-        NULL,
-        (LPBYTE)installDirectory,
+        &type,
+        reinterpret_cast<LPBYTE>(installDirectory),
         &bufSize);
 
-    if (lStatus != ERROR_SUCCESS)
+    RegCloseKey(hKey);
+
+    if (lStatus != ERROR_SUCCESS || type != REG_SZ)
     {
-        if (hKey != NULL) { RegCloseKey(hKey); }
         return false;
     }
 
-    TCHAR currentLocation[MAX_PATH];
+    TCHAR currentLocation[MAX_PATH] = { 0 };
     GetModuleFileName(NULL, currentLocation, ARRAYSIZE(currentLocation));
 
-    TCHAR installedFile[MAX_PATH];
-    PathCombine(installedFile, installDirectory, TEXT("PicoTorrent.exe"));
-
-    if (StrCmp(currentLocation, installedFile) == 0)
+    for (LPCTSTR exeName : { TEXT("RePicoTorrent.exe"), TEXT("PicoTorrent.exe") })
     {
-        if (hKey != NULL) { RegCloseKey(hKey); }
-        return true;
-    }
+        TCHAR installedFile[MAX_PATH] = { 0 };
+        PathCombine(installedFile, installDirectory, exeName);
 
-    if (hKey != NULL) { RegCloseKey(hKey); }
+        if (StrCmpI(currentLocation, installedFile) == 0)
+        {
+            return true;
+        }
+    }
 
     return false;
 }

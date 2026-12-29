@@ -1,7 +1,7 @@
 # RePicoTorrent
 
-[![Build](https://github.com/varmtlys/repicotorrent/actions/workflows/build.yml/badge.svg)](https://github.com/varmtlys/repicotorrent/actions/workflows/build.yml)
-[![Release](https://img.shields.io/github/v/release/varmtlys/repicotorrent)](https://github.com/varmtlys/repicotorrent/releases/latest)
+[![Build](https://github.com/Kabirsharmasans/repicotorrent/actions/workflows/build.yml/badge.svg)](https://github.com/Kabirsharmasans/repicotorrent/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/Kabirsharmasans/repicotorrent)](https://github.com/Kabirsharmasans/repicotorrent/releases/latest)
 
 A tiny BitTorrent client for Windows written in modern C++ on
 Rasterbar-libtorrent 2.1 and wxWidgets.
@@ -46,7 +46,7 @@ language the program has.
 ## Download
 
 Windows 10 or 11. Get the zip for your Windows from
-[the latest release](https://github.com/varmtlys/repicotorrent/releases/latest):
+[the latest release](https://github.com/Kabirsharmasans/repicotorrent/releases/latest):
 
 | Zip | For |
 |---|---|
@@ -109,7 +109,7 @@ You need Visual Studio 2022 with the C++ workload (it includes CMake) and
 Git. Dependencies come from the vcpkg submodule.
 
 ```
-git clone --recursive https://github.com/varmtlys/repicotorrent
+git clone --recursive https://github.com/Kabirsharmasans/repicotorrent
 cd repicotorrent
 cmake -S . -B build-x64 -G "Visual Studio 17 2022" -A x64 -DVCPKG_TARGET_TRIPLET=x64-windows-static-md-rel
 cmake --build build-x64 --config Release --target PicoTorrent Plugin_Updater PicoTorrent-tests

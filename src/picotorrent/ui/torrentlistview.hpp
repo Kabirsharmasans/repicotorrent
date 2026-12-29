@@ -24,14 +24,19 @@ namespace Models
         virtual ~TorrentListView();
 
     private:
-        enum
-        {
-            ptID_KEY_SELECT_ALL = wxID_HIGHEST,
-            ptID_KEY_DELETE,
-            ptID_KEY_DELETE_FILES,
-            ptID_KEY_TOGGLE_PAUSE,
-        };
+        // Accelerator command ids must not collide with this control's id
+        // (or any child window's): on MSW an accelerator's WM_COMMAND matches
+        // child windows first and would be swallowed as a control notification.
+        const wxWindowID ptID_KEY_SELECT_ALL   = wxWindow::NewControlId();
+        const wxWindowID ptID_KEY_DELETE       = wxWindow::NewControlId();
+        const wxWindowID ptID_KEY_DELETE_FILES = wxWindow::NewControlId();
+        const wxWindowID ptID_KEY_TOGGLE_PAUSE = wxWindow::NewControlId();
+        const wxWindowID ptID_KEY_QUEUE_UP     = wxWindow::NewControlId();
+        const wxWindowID ptID_KEY_QUEUE_DOWN   = wxWindow::NewControlId();
+        const wxWindowID ptID_KEY_QUEUE_TOP    = wxWindow::NewControlId();
+        const wxWindowID ptID_KEY_QUEUE_BOTTOM = wxWindow::NewControlId();
 
+        void MoveSelectedInQueue(int id);
         void ShowHeaderContextMenu(wxCommandEvent&);
 
         struct ColumnMetadata

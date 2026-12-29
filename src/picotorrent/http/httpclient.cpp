@@ -219,7 +219,7 @@ void HttpClient::StatusCallbackProxy(HINTERNET, DWORD_PTR dwContext, DWORD dwInt
         state->response << std::string(buf, dwStatusInformationLength);
         delete[] buf;
 
-        state->totalSize += state->dataSize;
+        state->totalSize += dwStatusInformationLength;
         state->received += dwStatusInformationLength;
 
         if (state->progress)

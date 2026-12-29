@@ -4,6 +4,7 @@
 #include <ShlObj.h>
 #include <Shlwapi.h>
 
+#include <algorithm>
 #include <filesystem>
 #include <vector>
 
@@ -226,7 +227,30 @@ bool Database::Migrate()
         &EnumMigrations,
         reinterpret_cast<LONG_PTR>(&migrations));
 
+    std::sort(
+        migrations.begin(),
+        migrations.end(),
+        [](Migration const& lhs, Migration const& rhs) { return lhs.name < rhs.name; });
+
     BOOST_LOG_TRIVIAL(info) << "Found " << migrations.size() << " migrations";
+
+    bool hasPending = std::any_of(
+        migrations.begin(),
+        migrations.end(),
+        [this](Migration const& m) { return !MigrationExists(m.name); });
+
+    bool hasHistory = false;
+
+    {
+        // Scoped so the statement is finalized before VACUUM runs.
+        auto stmt = CreateStatement("select count(*) from migration_history;");
+        hasHistory = stmt->Read() && stmt->GetInt(0) > 0;
+    }
+
+    if (hasPending && hasHistory && !Backup())
+    {
+        return false;
+    }
 
     Execute("BEGIN TRANSACTION;");
 
@@ -306,7 +330,13 @@ void Database::GetKnownFolderPath(sqlite3_context* ctx, int argc, sqlite3_value*
 {
     if (argc > 0)
     {
-        std::string folderId((const char*)sqlite3_value_text(argv[0]));
+        const unsigned char* text = sqlite3_value_text(argv[0]);
+        if (text == nullptr)
+        {
+            return;
+        }
+
+        std::string folderId(reinterpret_cast<const char*>(text));
         KNOWNFOLDERID fid = { 0 };
 
         if (folderId == "FOLDERID_Downloads")
@@ -318,12 +348,13 @@ void Database::GetKnownFolderPath(sqlite3_context* ctx, int argc, sqlite3_value*
             return;
         }
 
-        PWSTR result;
+        PWSTR result = nullptr;
         HRESULT hr = SHGetKnownFolderPath(fid, 0, nullptr, &result);
 
-        if (SUCCEEDED(hr))
+        if (SUCCEEDED(hr) && result != nullptr)
         {
             std::string res = Utils::toStdString(result);
+            CoTaskMemFree(result);
             sqlite3_result_text(ctx, res.c_str(), -1, SQLITE_TRANSIENT);
         }
     }
@@ -332,6 +363,34 @@ void Database::GetKnownFolderPath(sqlite3_context* ctx, int argc, sqlite3_value*
 void Database::GetUserDefaultUILanguage(sqlite3_context* ctx, int, sqlite3_value**)
 {
     sqlite3_result_int(ctx, static_cast<int>(::GetUserDefaultUILanguage()));
+}
+
+bool Database::Backup()
+{
+    fs::path backupFile = m_env->GetDatabaseFilePath();
+    backupFile += ".bak";
+
+    std::error_code ec;
+    fs::remove(backupFile, ec);
+
+    if (ec)
+    {
+        BOOST_LOG_TRIVIAL(error) << "Failed to remove old database backup (" << ec.message() << ")";
+        return false;
+    }
+
+    auto stmt = CreateStatement("vacuum into ?;");
+    stmt->Bind(1, Utils::toStdString(backupFile.wstring()));
+
+    if (!stmt->Execute())
+    {
+        BOOST_LOG_TRIVIAL(error) << "Failed to back up database";
+        return false;
+    }
+
+    BOOST_LOG_TRIVIAL(info) << "Database backed up to " << Utils::toStdString(backupFile.wstring());
+
+    return true;
 }
 
 bool Database::MigrationExists(std::string const& name)
