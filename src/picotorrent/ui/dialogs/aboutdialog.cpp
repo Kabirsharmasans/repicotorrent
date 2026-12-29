@@ -91,7 +91,7 @@ AboutDialog::AboutDialog(wxWindow* parent, wxWindowID id)
     footerSizer->Add(new wxStaticText(this, wxID_ANY,
         wxString(wxUniChar(0xA9)) + wxString::Format(" 2015-%s PicoTorrent, RePicoTorrent contributors", &__DATE__[7])));
     footerSizer->AddStretchSpacer();
-    footerSizer->Add(new wxHyperlinkCtrl(this, wxID_ANY, "github.com/varmtlys/repicotorrent", "https://github.com/varmtlys/repicotorrent"));
+    footerSizer->Add(new wxHyperlinkCtrl(this, wxID_ANY, "github.com/Kabirsharmasans/repicotorrent", "https://github.com/Kabirsharmasans/repicotorrent"));
 
     // Required by the DB-IP Lite license (CC BY 4.0) the country column uses.
     auto geoipAttribution = new wxHyperlinkCtrl(this, wxID_ANY, "IP Geolocation by DB-IP", "https://db-ip.com");

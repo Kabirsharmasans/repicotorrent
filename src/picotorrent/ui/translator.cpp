@@ -146,7 +146,7 @@ std::wstring Translator::Translate(std::string const& key)
 
 std::string Translator::DocumentationUrl()
 {
-    std::string const base = "https://github.com/varmtlys/repicotorrent/blob/master/";
+    std::string const base = "https://github.com/Kabirsharmasans/repicotorrent/blob/master/";
 
     return m_selectedLocale.empty() || m_selectedLocale == "en-US"
         ? base + "DOC.md"
