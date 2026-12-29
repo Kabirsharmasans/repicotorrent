@@ -3,6 +3,45 @@
 Versions follow [Semantic Versioning](https://semver.org). A release is a
 `vX.Y.Z` tag; its notes are the matching section below.
 
+## 0.29.1
+
+### Added
+
+- Keyboard shortcuts for moving torrents in the queue: `Ctrl+Up`,
+  `Ctrl+Down`, `Ctrl+Home`, and `Ctrl+End` (preserving the relative order of
+  multi-selected torrents), with shortcut hints in the context menu.
+- Automatic `RePicoTorrent.sqlite.bak` backup (via `VACUUM INTO`) before
+  applying pending database migrations to an existing database.
+
+### Changed
+
+- Update checks and repository/documentation links now point to
+  `Kabirsharmasans/repicotorrent` (custom user-set update URLs are kept).
+
+### Fixed
+
+- The torrent list selection and current item now stay on the same torrents
+  when status updates re-sort the list (such as during queue moves).
+- Allocated torrent list accelerator IDs via `wxWindow::NewControlId()` so
+  shortcuts can no longer collide with window IDs on Windows.
+- `Environment::IsInstalled()` registry buffer size (bytes vs `TCHAR`s),
+  `REG_SZ` check, case-insensitive comparison, and matching both
+  `RePicoTorrent.exe` and `PicoTorrent.exe`.
+- `Configuration::GetFilterById()` now checks `stmt->Read()` instead of
+  `stmt->Execute()`, returning empty when no row exists.
+- Database migrations are now sorted deterministically by name; fixed a
+  `CoTaskMemFree` leak and missing null check in `GetKnownFolderPath()`.
+- `ListenInterfaceDialog` now validates ports (`1–65535`) and guards against
+  missing adapter selections.
+- Preserved resumed negative `steady_clock` timestamps for `Last download`
+  and `Last upload`.
+- Fixed `HttpClient` total-bytes accounting (`dwStatusInformationLength`).
+- Hardened plugin DLL loading (`LOAD_LIBRARY_SEARCH_DEFAULT_DIRS |
+  LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR`), deferred `HttpClient` cleanup outside
+  its own handler, and guaranteed NUL termination in `libpico` helpers.
+- Replaced `swprintf` on translated update-dialog text with literal `%s`
+  replacement.
+
 ## 0.29.0
 
 ### Added
