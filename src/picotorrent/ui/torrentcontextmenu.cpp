@@ -24,16 +24,18 @@ TorrentContextMenu::TorrentContextMenu(wxWindow* parent, std::shared_ptr<pt::Cor
     : wxMenu(),
     m_parent(parent)
 {
+    // The "\t<shortcut>" suffixes display shortcuts next to the items;
+    // the actual accelerators are registered on TorrentListView.
     wxMenu* queueMenu = new wxMenu();
-    queueMenu->Append(ptID_QUEUE_UP, i18n("up"));
-    queueMenu->Append(ptID_QUEUE_DOWN, i18n("down"));
+    queueMenu->Append(ptID_QUEUE_UP, i18n("up") + L"\tCtrl+Up");
+    queueMenu->Append(ptID_QUEUE_DOWN, i18n("down") + L"\tCtrl+Down");
     queueMenu->AppendSeparator();
-    queueMenu->Append(ptID_QUEUE_TOP, i18n("top"));
-    queueMenu->Append(ptID_QUEUE_BOTTOM, i18n("bottom"));
+    queueMenu->Append(ptID_QUEUE_TOP, i18n("top") + L"\tCtrl+Home");
+    queueMenu->Append(ptID_QUEUE_BOTTOM, i18n("bottom") + L"\tCtrl+End");
 
     wxMenu* removeMenu = new wxMenu();
-    removeMenu->Append(ptID_REMOVE, i18n("remove_torrent"));
-    removeMenu->Append(ptID_REMOVE_FILES, i18n("remove_torrent_and_files"));
+    removeMenu->Append(ptID_REMOVE, i18n("remove_torrent") + L"\tDel");
+    removeMenu->Append(ptID_REMOVE_FILES, i18n("remove_torrent_and_files") + L"\tShift+Del");
 
     wxMenu* exportMenu = new wxMenu();
     exportMenu->Append(ptID_EXPORT_MAGNET_LINK, i18n("magnet_link_s"));

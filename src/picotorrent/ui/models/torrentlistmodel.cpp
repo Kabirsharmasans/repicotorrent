@@ -136,6 +136,20 @@ void TorrentListModel::SetLabelFilter(int labelId)
     ApplyFilter();
 }
 
+int TorrentListModel::GetRowIndex(TorrentHandle* torrent) const
+{
+    if (torrent == nullptr) { return -1; }
+
+    auto iter = std::find(
+        m_filtered.begin(),
+        m_filtered.end(),
+        torrent->InfoHash());
+
+    return iter == m_filtered.end()
+        ? -1
+        : static_cast<int>(std::distance(m_filtered.begin(), iter));
+}
+
 TorrentHandle* TorrentListModel::GetTorrentFromItem(wxDataViewItem const& item)
 {
     uint32_t row = this->GetRow(item);

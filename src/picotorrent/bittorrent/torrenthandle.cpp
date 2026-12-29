@@ -623,8 +623,8 @@ std::unique_ptr<TorrentStatus> TorrentHandle::Update(lt::torrent_status const& t
     nts.v2Hash = v2Hash;
     nts.comment = m_comment;
     nts.labelName = m_labelName;
-    nts.lastDownload = ts.last_download.time_since_epoch().count() > 0 ? std::chrono::seconds(lt::total_seconds(lt::clock_type::now() - ts.last_download)) : std::chrono::seconds(-1);
-    nts.lastUpload = ts.last_upload.time_since_epoch().count() > 0 ? std::chrono::seconds(lt::total_seconds(lt::clock_type::now() - ts.last_upload)) : std::chrono::seconds(-1);
+    nts.lastDownload = ts.last_download.time_since_epoch().count() != 0 ? std::chrono::seconds(lt::total_seconds(lt::clock_type::now() - ts.last_download)) : std::chrono::seconds(-1);
+    nts.lastUpload = ts.last_upload.time_since_epoch().count() != 0 ? std::chrono::seconds(lt::total_seconds(lt::clock_type::now() - ts.last_upload)) : std::chrono::seconds(-1);
     nts.name = ts.name.empty() ? nts.infoHash : ts.name;
     // ts.flags is the same value torrent_handle::flags() would return, except
     // that flags() is a blocking round-trip to the session thread - once per

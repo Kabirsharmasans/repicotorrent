@@ -62,10 +62,11 @@ void show_available_update(libpico_mainwnd_t* wnd, libpico_config_t* config, con
     libpico_i18n("new_version_available", content, &content_len);
 
     wchar_t main[DEFAULT_I18N_BUFFER_SIZE];
-    wchar_t main_format[DEFAULT_I18N_BUFFER_SIZE];
     size_t main_len = DEFAULT_I18N_BUFFER_SIZE;
     libpico_i18n("picotorrent_v_available", main, &main_len);
-    swprintf(main_format, DEFAULT_I18N_BUFFER_SIZE, main, versionw);
+    std::wstring main_format(main);
+    auto placeholder = main_format.find(L"%s");
+    if (placeholder != std::wstring::npos) { main_format.replace(placeholder, 2, versionw); }
 
     wchar_t verification[DEFAULT_I18N_BUFFER_SIZE];
     size_t verification_len = DEFAULT_I18N_BUFFER_SIZE;
@@ -97,7 +98,7 @@ void show_available_update(libpico_mainwnd_t* wnd, libpico_config_t* config, con
     tdf.hwndParent = hWnd;
     tdf.pButtons = canInstall ? pButtons : pButtons + 1;
     tdf.pszMainIcon = TD_INFORMATION_ICON;
-    tdf.pszMainInstruction = main_format;
+    tdf.pszMainInstruction = main_format.c_str();
     tdf.pszVerificationText = verification;
     tdf.pszWindowTitle = TEXT("RePicoTorrent");
 

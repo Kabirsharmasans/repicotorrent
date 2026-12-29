@@ -266,6 +266,10 @@ TorrentListView::TorrentListView(wxWindow* parent, wxWindowID id, pt::UI::Models
         wxAcceleratorEntry(wxACCEL_CTRL,   int('A'),   ptID_KEY_SELECT_ALL),
         wxAcceleratorEntry(wxACCEL_NORMAL, WXK_DELETE, ptID_KEY_DELETE),
         wxAcceleratorEntry(wxACCEL_SHIFT,  WXK_DELETE, ptID_KEY_DELETE_FILES),
+        wxAcceleratorEntry(wxACCEL_CTRL,   WXK_UP,     ptID_KEY_QUEUE_UP),
+        wxAcceleratorEntry(wxACCEL_CTRL,   WXK_DOWN,   ptID_KEY_QUEUE_DOWN),
+        wxAcceleratorEntry(wxACCEL_CTRL,   WXK_HOME,   ptID_KEY_QUEUE_TOP),
+        wxAcceleratorEntry(wxACCEL_CTRL,   WXK_END,    ptID_KEY_QUEUE_BOTTOM),
     };
 
     this->SetAcceleratorTable(wxAcceleratorTable(static_cast<int>(entries.size()), entries.data()));
@@ -376,6 +380,56 @@ TorrentListView::TorrentListView(wxWindow* parent, wxWindowID id, pt::UI::Models
             }
         },
         ptID_KEY_TOGGLE_PAUSE);
+
+    for (wxWindowID queueId : { ptID_KEY_QUEUE_UP, ptID_KEY_QUEUE_DOWN, ptID_KEY_QUEUE_TOP, ptID_KEY_QUEUE_BOTTOM })
+    {
+        this->Bind(
+            wxEVT_MENU,
+            [this](wxCommandEvent& evt) { MoveSelectedInQueue(evt.GetId()); },
+            queueId);
+    }
+}
+
+void TorrentListView::MoveSelectedInQueue(int id)
+{
+    wxDataViewItemArray items;
+    this->GetSelections(items);
+
+    // Only queued torrents have a queue position - seeding/finished ones
+    // report -1 and libtorrent ignores queue moves for them anyway.
+    std::vector<std::pair<int, BitTorrent::TorrentHandle*>> torrents;
+
+    for (wxDataViewItem& item : items)
+    {
+        auto torrent = m_model->GetTorrentFromItem(item);
+        if (torrent == nullptr) { continue; }
+
+        int pos = torrent->Status().queuePosition;
+        if (pos >= 0) { torrents.push_back({ pos, torrent }); }
+    }
+
+    if (torrents.empty()) { return; }
+
+    // Apply moves in an order that keeps selected torrents' relative order
+    // intact when several are moved together.
+    bool const frontFirst = id == ptID_KEY_QUEUE_UP || id == ptID_KEY_QUEUE_BOTTOM;
+
+    std::sort(
+        torrents.begin(),
+        torrents.end(),
+        [frontFirst](auto const& lhs, auto const& rhs)
+        {
+            return frontFirst ? lhs.first < rhs.first : lhs.first > rhs.first;
+        });
+
+    for (auto const& [pos, torrent] : torrents)
+    {
+        (void)pos;
+        if (id == ptID_KEY_QUEUE_UP)          { torrent->QueueUp(); }
+        else if (id == ptID_KEY_QUEUE_DOWN)   { torrent->QueueDown(); }
+        else if (id == ptID_KEY_QUEUE_TOP)    { torrent->QueueTop(); }
+        else if (id == ptID_KEY_QUEUE_BOTTOM) { torrent->QueueBottom(); }
+    }
 }
 
 TorrentListView::~TorrentListView()

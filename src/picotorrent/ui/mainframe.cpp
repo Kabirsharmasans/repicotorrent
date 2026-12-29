@@ -1,7 +1,9 @@
 #include "mainframe.hpp"
 
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
+#include <optional>
 
 #include <boost/log/trivial.hpp>
 #include <fmt/format.h>
@@ -210,7 +212,65 @@ MainFrame::MainFrame(std::shared_ptr<pt::Core::Environment> env, std::shared_ptr
     this->Bind(ptEVT_TORRENTS_UPDATED, [this](pt::BitTorrent::TorrentsUpdatedEvent& evt)
         {
             auto torrents = evt.GetData();
+
+            // Remember the current item and re-select by info hash after updating
+            // so re-sorting (eg. queue moves) keeps selection on the same torrents.
+            std::optional<lt::info_hash_t> currentHash;
+
+            if (wxDataViewItem current = m_torrentList->GetCurrentItem(); current.IsOk())
+            {
+                if (auto* torrent = m_torrentListModel->GetTorrentFromItem(current))
+                {
+                    currentHash = torrent->InfoHash();
+                }
+            }
+
             m_torrentListModel->UpdateTorrents(torrents);
+
+            if (!m_selection.empty())
+            {
+                wxDataViewItemArray items;
+
+                for (auto const& [hash, torrent] : m_selection)
+                {
+                    (void)hash;
+                    int row = m_torrentListModel->GetRowIndex(torrent);
+                    if (row >= 0 && row < static_cast<int>(m_torrentListModel->GetCount()))
+                    {
+                        items.push_back(m_torrentListModel->GetItem(static_cast<unsigned int>(row)));
+                    }
+                }
+
+                wxDataViewItemArray current;
+                m_torrentList->GetSelections(current);
+
+                auto itemIds = [](wxDataViewItemArray const& a)
+                {
+                    std::vector<void*> ids;
+                    ids.reserve(a.size());
+                    for (auto const& item : a) { ids.push_back(item.GetID()); }
+                    std::sort(ids.begin(), ids.end());
+                    return ids;
+                };
+
+                if (itemIds(current) != itemIds(items))
+                {
+                    m_torrentList->SetSelections(items);
+                }
+            }
+
+            if (currentHash)
+            {
+                auto iter = m_selection.find(*currentHash);
+                if (iter != m_selection.end())
+                {
+                    int row = m_torrentListModel->GetRowIndex(iter->second);
+                    if (row >= 0 && row < static_cast<int>(m_torrentListModel->GetCount()))
+                    {
+                        m_torrentList->SetCurrentItem(m_torrentListModel->GetItem(static_cast<unsigned int>(row)));
+                    }
+                }
+            }
 
             // Refresh with the whole selection - passing only the updated
             // part would show one torrent of a multi-selection.

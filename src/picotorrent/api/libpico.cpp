@@ -2,10 +2,13 @@
 
 #include <Windows.h>
 
+#include <algorithm>
 #include <cstring>
+#include <cwchar>
 #include <vector>
 
 #include <boost/log/trivial.hpp>
+#include <wx/app.h>
 
 #include "../bittorrent/torrenthandle.hpp"
 #include "../bittorrent/torrentstatus.hpp"
@@ -82,7 +85,11 @@ IPlugin::~IPlugin()
 
 IPlugin* IPlugin::Load(fs::path const& p, pt::Core::Environment* env, pt::Core::Configuration* cfg)
 {
-    HMODULE module = LoadLibrary(p.wstring().c_str());
+    // Only search system directories and the plugin's own directory - never CWD.
+    HMODULE module = LoadLibraryExW(
+        p.c_str(),
+        NULL,
+        LOAD_LIBRARY_SEARCH_DEFAULT_DIRS | LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR);
 
     // For another architecture, damaged, or held back by an antivirus.
     if (module == nullptr || GetProcAddress(module, LIBPICO_TOSTRING(LIBPICO_INIT)) == nullptr)
@@ -142,11 +149,17 @@ libpico_result_t libpico_config_string_set(libpico_config_t* config, const char*
 libpico_result_t libpico_http_get(const char* url, libpico_http_callback_t callback, libpico_param_t* user)
 {
     auto client = std::make_shared<pt::Http::HttpClient>();
-    client->Get(url, [client, callback, user](int statusCode, std::string const& data)
+    client->Get(wxString::FromUTF8(url), [client, callback, user](int statusCode, std::string const& data)
         {
             libpico_http_response_t response;
             response.data = data;
             callback(&response, (libpico_http_status_t)statusCode, user);
+
+            // Destroy HttpClient outside its own event handler.
+            if (wxTheApp != nullptr)
+            {
+                wxTheApp->CallAfter([client]() {});
+            }
         });
 
     return libpico_ok;
@@ -154,7 +167,11 @@ libpico_result_t libpico_http_get(const char* url, libpico_http_callback_t callb
 
 libpico_result_t libpico_http_response_body(libpico_http_response_t* response, char* body, size_t len)
 {
-    strncpy(body, response->data.c_str(), len);
+    if (response == nullptr || body == nullptr) { return libpico_err; }
+
+    size_t const n = (std::min)(len, response->data.size());
+    memcpy(body, response->data.data(), n);
+    if (n < len) { body[n] = '\0'; }
     return libpico_ok;
 }
 
@@ -166,22 +183,25 @@ libpico_result_t libpico_http_response_body_len(libpico_http_response_t* respons
 
 libpico_result_t libpico_i18n(const char* key, wchar_t* target, size_t* len)
 {
-    wxString translation = pt::UI::Translator::GetInstance().Translate(key);
-    size_t ll = len == nullptr
-        ? wcslen(target)
-        : *len;
-
-    if (len != nullptr)
+    if (len == nullptr)
     {
-        *len = translation.size();
+        return libpico_err;
     }
 
-    if (translation.size() > ll || target == nullptr)
+    wxString translation = pt::UI::Translator::GetInstance().Translate(key);
+    size_t const capacity = (target == nullptr) ? 0 : *len;
+    size_t const needed = translation.size();
+
+    *len = needed;
+
+    if (target == nullptr || needed + 1 > capacity)
     {
+        if (target != nullptr && capacity > 0) { target[0] = L'\0'; }
         return libpico_insufficient_buffer;
     }
 
-    wcsncpy(target, translation.wc_str(), ll);
+    wmemcpy(target, translation.wc_str(), needed);
+    target[needed] = L'\0';
 
     return libpico_ok;
 }
@@ -242,9 +262,13 @@ libpico_result_t libpico_register_hook(libpico_plugin_t* plugin, libpico_hook_ca
 
 libpico_result_t libpico_string_towide(const char* input, wchar_t* output, size_t len)
 {
+    if (input == nullptr || output == nullptr || len == 0) { return libpico_err; }
+
     auto out = pt::Utils::toStdWString(input);
-    wcsncpy(output, out.c_str(), len);
-    return libpico_ok;
+    size_t const n = (std::min)(out.size(), len - 1);
+    wmemcpy(output, out.c_str(), n);
+    output[n] = L'\0';
+    return out.size() > len - 1 ? libpico_insufficient_buffer : libpico_ok;
 }
 
 libpico_result_t libpico_torrent_stats_get(libpico_torrent_t* torrent, libpico_torrent_stats_t* stats)
